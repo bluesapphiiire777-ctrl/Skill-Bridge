@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html class="light" lang="en">
+<head>
+    <meta charset="utf-8"/>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+    <title>Feedback | SkillBridge</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;family=Manrope:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-primary-fixed-variant": "#512800",
+                        "on-error-container": "#520c00",
+                        "secondary-dim": "#4d4f58",
+                        "on-background": "#2d2f2f",
+                        "on-surface": "#2d2f2f",
+                        "secondary-container": "#e1e1ed",
+                        "primary-dim": "#7b4000",
+                        "surface-tint": "#8c4a00",
+                        "error": "#b02500",
+                        "surface-dim": "#d3d5d5",
+                        "surface-container-lowest": "#ffffff",
+                        "on-secondary": "#f2f2fd",
+                        "surface-variant": "#dbdddd",
+                        "on-tertiary-fixed": "#453600",
+                        "tertiary-fixed": "#ffd33a",
+                        "inverse-primary": "#fd8b00",
+                        "on-surface-variant": "#5a5c5c",
+                        "on-primary-fixed": "#180800",
+                        "outline": "#767777",
+                        "tertiary": "#6f5900",
+                        "on-primary": "#fff0e7",
+                        "surface-bright": "#f6f6f6",
+                        "error-container": "#f95630",
+                        "surface-container-highest": "#dbdddd",
+                        "tertiary-container": "#ffd33a",
+                        "on-tertiary-fixed-variant": "#675200",
+                        "tertiary-fixed-dim": "#efc52b",
+                        "on-secondary-fixed-variant": "#595b64",
+                        "surface-container": "#e7e8e8",
+                        "primary-container": "#fd8b00",
+                        "on-secondary-fixed": "#3d3f48",
+                        "background": "#f6f6f6",
+                        "tertiary-dim": "#614d00",
+                        "surface": "#f6f6f6",
+                        "inverse-on-surface": "#9c9d9d",
+                        "on-primary-container": "#442100",
+                        "primary-fixed-dim": "#ea8000",
+                        "on-error": "#ffefec",
+                        "primary-fixed": "#fd8b00",
+                        "surface-container-high": "#e1e3e3",
+                        "primary": "#8c4a00",
+                        "surface-container-low": "#f0f1f1",
+                        "on-secondary-container": "#50515a",
+                        "error-dim": "#b92902",
+                        "inverse-surface": "#0c0f0f",
+                        "on-tertiary": "#fff2d3",
+                        "secondary-fixed-dim": "#d3d3df",
+                        "outline-variant": "#acadad",
+                        "secondary": "#595b64",
+                        "on-tertiary-container": "#5c4900",
+                        "secondary-fixed": "#e1e1ed"
+                    },
+                    "borderRadius": {"DEFAULT": "0.5rem", "lg": "0.5rem", "xl": "1.5rem", "full": "9999px"},
+                    "fontFamily": {"headline": ["Plus Jakarta Sans"], "body": ["Manrope"], "label": ["Manrope"]}
+                },
+            },
+        }
+    </script>
+    <style>
+        .material-symbols-outlined { font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24; }
+        .kinetic-gradient { background: linear-gradient(135deg, #8c4a00 0%, #fd8b00 100%); }
+        body { font-family: 'Manrope', sans-serif; }
+        h1, h2, h3 { font-family: 'Plus Jakarta Sans', sans-serif; }
+    </style>
+</head>
+<body class="bg-surface text-on-surface min-h-screen">
+<script src="state.js"></script>
+<nav class="bg-stone-50/80 backdrop-blur-xl docked full-width top-0 z-50 sticky shadow-[0_24px_48px_-12px_rgba(253,139,0,0.06)]">
+<div class="flex justify-between items-center px-8 py-4 max-w-[1440px] mx-auto w-full">
+<a href="index.html" class="text-2xl font-black italic text-[#0c0f0f] font-headline">SkillBridge</a>
+<div class="hidden md:flex items-center gap-8">
+<a class="font-headline font-bold tracking-tight text-stone-600 hover:text-[#fd8b00] transition-colors" href="match.html">Find Jobs</a>
+<a class="font-headline font-bold tracking-tight text-stone-600 hover:text-[#fd8b00] transition-colors" href="hire-talent.html">Hire Talent</a>
+<a class="font-headline font-bold tracking-tight text-stone-600 hover:text-[#fd8b00] transition-colors" href="dashboard.html">Dashboard</a>
+<a class="font-headline font-bold tracking-tight text-stone-600 hover:text-[#fd8b00] transition-colors" href="community.html">Impact</a>
+</div>
+<div id="user-widget" class="flex items-center gap-4">
+<script>if(typeof SkillBridgeState!=='undefined'&&SkillBridgeState.isLoggedIn()){document.write(`<div class="flex items-center gap-3"><div class="w-10 h-10 rounded-full bg-primary-container flex items-center justify-center text-on-primary-container font-bold">${SkillBridgeState.currentUser.charAt(0).toUpperCase()}</div><div class="hidden lg:block"><p class="text-sm font-bold text-inverse-surface">${SkillBridgeState.currentUser}</p><p class="text-xs text-on-surface-variant">${SkillBridgeState.currentRole||'User'}</p></div><button onclick="SkillBridgeState.logout()" class="ml-4 px-4 py-2 bg-surface-container hover:bg-error/10 text-error rounded-lg text-sm font-bold transition-colors">Logout</button></div>`);}else{document.write('<a href="login.html" class="bg-primary-container text-on-primary-container px-6 py-2.5 rounded-lg font-bold hover:scale-105 transition-all">Login</a>');}</script>
+</div>
+</div>
+<div class="bg-stone-100 h-[1px] w-full opacity-10"></div>
+</nav>
+<main class="max-w-[1440px] mx-auto px-8 py-12">
+<header class="mb-12">
+<div class="flex items-center gap-4 mb-6">
+<a href="dashboard.html" class="flex items-center gap-2 text-sm font-bold text-on-surface-variant hover:text-primary transition-colors">
+<span class="material-symbols-outlined">arrow_back</span> Back to Dashboard
+</a>
+</div>
+<span class="text-xs font-bold uppercase tracking-[0.2em] text-primary mb-2 block">Trust Layer</span>
+<h1 class="text-5xl font-black text-inverse-surface tracking-tighter leading-none mb-4">Feedback &amp; Ratings</h1>
+<p class="text-on-surface-variant max-w-2xl text-lg">Rate your matches and help build a trusted community of verified professionals.</p>
+</header>
+<div id="match-rating-form" class="max-w-2xl mx-auto mb-16">
+<div class="bg-surface-container-lowest rounded-2xl p-8 border border-outline-variant/10">
+<div id="match-info" class="mb-8 p-6 bg-surface-container rounded-xl">
+<h3 class="text-xl font-black text-inverse-surface mb-2">Rate Your Match</h3>
+<p class="text-on-surface-variant">Share your experience working with this match to help others in the community.</p>
+</div>
+<form onsubmit="handleFeedbackSubmit(event)" class="space-y-8">
+<div class="flex flex-col items-center">
+<p class="text-sm font-bold text-on-surface-variant uppercase tracking-widest mb-4">How was your experience?</p>
+<div class="flex gap-4" id="star-rating">
+<button type="button" onclick="setRating(1)" class="star-btn w-16 h-16 rounded-xl bg-surface-container hover:bg-primary-container/20 flex items-center justify-center transition-all group">
+<span class="material-symbols-outlined text-3xl text-outline-variant group-hover:text-primary-container">star</span>
+</button>
+<button type="button" onclick="setRating(2)" class="star-btn w-16 h-16 rounded-xl bg-surface-container hover:bg-primary-container/20 flex items-center justify-center transition-all group">
+<span class="material-symbols-outlined text-3xl text-outline-variant group-hover:text-primary-container">star</span>
+</button>
+<button type="button" onclick="setRating(3)" class="star-btn w-16 h-16 rounded-xl bg-surface-container hover:bg-primary-container/20 flex items-center justify-center transition-all group">
+<span class="material-symbols-outlined text-3xl text-outline-variant group-hover:text-primary-container">star</span>
+</button>
+<button type="button" onclick="setRating(4)" class="star-btn w-16 h-16 rounded-xl bg-surface-container hover:bg-primary-container/20 flex items-center justify-center transition-all group">
+<span class="material-symbols-outlined text-3xl text-outline-variant group-hover:text-primary-container">star</span>
+</button>
+<button type="button" onclick="setRating(5)" class="star-btn w-16 h-16 rounded-xl bg-surface-container hover:bg-primary-container/20 flex items-center justify-center transition-all group">
+<span class="material-symbols-outlined text-3xl text-outline-variant group-hover:text-primary-container">star</span>
+</button>
+</div>
+<p id="rating-label" class="text-lg font-bold text-primary mt-4">Select a rating</p>
+<input type="hidden" id="feedback-rating" value="0"/>
+<input type="hidden" id="feedback-match-id" value=""/>
+</div>
+<div>
+<label class="block text-sm font-bold text-on-surface-variant mb-2">Share your experience (optional)</label>
+<textarea id="feedback-comment" class="w-full bg-surface-container border-none rounded-xl px-6 py-4 font-medium text-inverse-surface focus:ring-2 focus:ring-primary-container" rows="4" placeholder="What went well? Would you recommend this match to others?"></textarea>
+</div>
+<div class="flex gap-4">
+<button type="submit" class="kinetic-gradient text-white px-8 py-4 rounded-xl font-black text-sm uppercase tracking-widest hover:scale-[1.02] active:scale-95 transition-all shadow-xl">
+                        Submit Feedback
+                    </button>
+<a href="dashboard.html" class="px-8 py-4 bg-surface-container text-on-surface-variant rounded-xl font-bold text-sm hover:bg-surface-container-high transition-colors">
+                        Skip
+                    </a>
+</div>
+</form>
+</div>
+</div>
+<section>
+<h2 class="text-3xl font-black text-inverse-surface mb-8">Recent Feedback</h2>
+<div id="feedback-list" class="space-y-6">
+</div>
+</section>
+</main>
+<script>
+let selectedRating = 0;
+function setRating(rating) {
+    selectedRating = rating;
+    document.getElementById('feedback-rating').value = rating;
+    const labels = ['', 'Poor', 'Fair', 'Good', 'Great', 'Excellent'];
+    document.getElementById('rating-label').textContent = labels[rating] || 'Select a rating';
+    const stars = document.querySelectorAll('.star-btn');
+    stars.forEach((btn, i) => {
+        const icon = btn.querySelector('.material-symbols-outlined');
+        if (i < rating) {
+            icon.style.color = '#fd8b00';
+            icon.style.fontVariationSetting = "'FILL' 1";
+        } else {
+            icon.style.color = '';
+            icon.style.fontVariationSetting = "'FILL' 0";
+        }
+    });
+}
+function handleFeedbackSubmit(e) {
+    e.preventDefault();
+    const state = window.SkillBridgeState;
+    const matchId = document.getElementById('feedback-match-id').value;
+    const rating = parseInt(document.getElementById('feedback-rating').value);
+    const comment = document.getElementById('feedback-comment').value;
+    if (rating === 0) {
+        alert('Please select a rating');
+        return;
+    }
+    if (matchId && state.isLoggedIn()) {
+        state.submitFeedback(matchId, rating, comment);
+        alert('Thank you for your feedback!');
+        window.location.href = 'dashboard.html';
+    } else if (!state.isLoggedIn()) {
+        sessionStorage.setItem('redirectAfterLogin', 'feedback.html');
+        window.location.href = 'login.html';
+    }
+}
+function renderFeedbackList() {
+    const state = window.SkillBridgeState;
+    const container = document.getElementById('feedback-list');
+    const userMatches = state.getUserMatches().filter(m => m.status === 'matched');
+    if (userMatches.length === 0) {
+        container.innerHTML = '<div class="p-12 bg-surface-container-low rounded-xl text-center"><p class="text-on-surface-variant font-bold">No matches yet. Visit the Community Board to find your first match!</p><a href="match.html" class="inline-block mt-4 kinetic-gradient text-white px-6 py-3 rounded-xl font-bold hover:scale-105 transition-all">Find Matches</a></div>';
+        return;
+    }
+    const matchWithFeedback = userMatches[0];
+    document.getElementById('match-info').innerHTML = `
+        <div class="flex items-center gap-4">
+            <div class="w-12 h-12 bg-primary-container rounded-xl flex items-center justify-center text-on-primary-container font-black text-xl">
+                ${matchWithFeedback.skillCardTitle.charAt(0)}
+            </div>
+            <div>
+                <h3 class="text-lg font-black text-inverse-surface">${matchWithFeedback.jobTitle}</h3>
+                <p class="text-sm text-on-surface-variant">${matchWithFeedback.employer || 'Employer'}</p>
+            </div>
+        </div>
+    `;
+    document.getElementById('feedback-match-id').value = matchWithFeedback.id;
+    const allFeedback = state.feedback;
+    if (allFeedback.length === 0) {
+        container.innerHTML = '';
+        return;
+    }
+    container.innerHTML = allFeedback.slice().reverse().map(fb => {
+        const stars = Array(5).fill(0).map((_, i) => i < fb.rating ? '<span class="material-symbols-outlined text-primary" style="font-variation-settings:\'FILL\' 1">star</span>' : '<span class="material-symbols-outlined text-outline-variant">star</span>').join('');
+        return `
+        <div class="bg-surface-container-low rounded-xl p-6 border border-outline-variant/10">
+            <div class="flex items-start justify-between mb-4">
+                <div>
+                    <div class="flex gap-1 mb-2">${stars}</div>
+                    <p class="text-sm text-on-surface-variant">${fb.comment || 'No comment provided'}</p>
+                </div>
+                <div class="text-right">
+                    <p class="text-xs font-bold text-on-surface-variant">${fb.from}</p>
+                    <p class="text-xs text-on-surface-variant">${new Date(fb.createdAt).toLocaleDateString()}</p>
+                </div>
+            </div>
+        </div>
+        `;
+    }).join('');
+}
+document.addEventListener('DOMContentLoaded', () => {
+    if (typeof SkillBridgeState !== 'undefined') {
+        SkillBridgeState.init();
+    }
+    renderFeedbackList();
+    const matchIdFromUrl = new URLSearchParams(window.location.search).get('matchId');
+    if (matchIdFromUrl) {
+        document.getElementById('feedback-match-id').value = matchIdFromUrl;
+    }
+});
+</script>
+</body>
+</html>

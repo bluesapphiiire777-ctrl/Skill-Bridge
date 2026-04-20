@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+
+<html class="scroll-smooth" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>SkillBridge | Your Skills Deserve Work</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,200..800;1,200..800&amp;family=Manrope:wght@200..800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "on-primary-fixed-variant": "#512800",
+                    "on-error-container": "#520c00",
+                    "secondary-dim": "#4d4f58",
+                    "on-background": "#2d2f2f",
+                    "on-surface": "#2d2f2f",
+                    "secondary-container": "#e1e1ed",
+                    "primary-dim": "#7b4000",
+                    "surface-tint": "#8c4a00",
+                    "error": "#b02500",
+                    "surface-dim": "#d3d5d5",
+                    "surface-container-lowest": "#ffffff",
+                    "on-secondary": "#f2f2fd",
+                    "surface-variant": "#dbdddd",
+                    "on-tertiary-fixed": "#453600",
+                    "tertiary-fixed": "#ffd33a",
+                    "inverse-primary": "#fd8b00",
+                    "on-surface-variant": "#5a5c5c",
+                    "on-primary-fixed": "#180800",
+                    "outline": "#767777",
+                    "tertiary": "#6f5900",
+                    "on-primary": "#fff0e7",
+                    "surface-bright": "#f6f6f6",
+                    "error-container": "#f95630",
+                    "surface-container-highest": "#dbdddd",
+                    "tertiary-container": "#ffd33a",
+                    "on-tertiary-fixed-variant": "#675200",
+                    "tertiary-fixed-dim": "#efc52b",
+                    "on-secondary-fixed-variant": "#595b64",
+                    "surface-container": "#e7e8e8",
+                    "primary-container": "#fd8b00",
+                    "on-secondary-fixed": "#3d3f48",
+                    "background": "#f6f6f6",
+                    "tertiary-dim": "#614d00",
+                    "surface": "#f6f6f6",
+                    "inverse-on-surface": "#9c9d9d",
+                    "on-primary-container": "#442100",
+                    "primary-fixed-dim": "#ea8000",
+                    "on-error": "#ffefec",
+                    "primary-fixed": "#fd8b00",
+                    "surface-container-high": "#e1e3e3",
+                    "primary": "#8c4a00",
+                    "surface-container-low": "#f0f1f1",
+                    "on-secondary-container": "#50515a",
+                    "error-dim": "#b92902",
+                    "inverse-surface": "#0c0f0f",
+                    "on-tertiary": "#fff2d3",
+                    "secondary-fixed-dim": "#d3d3df",
+                    "outline-variant": "#acadad",
+                    "secondary": "#595b64",
+                    "on-tertiary-container": "#5c4900",
+                    "secondary-fixed": "#e1e1ed"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.5rem",
+                    "lg": "0.5rem",
+                    "xl": "1.5rem",
+                    "full": "9999px"
+            },
+            "fontFamily": {
+                    "headline": ["Plus Jakarta Sans"],
+                    "body": ["Manrope"],
+                    "label": ["Manrope"]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .editorial-text-shadow {
+            text-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+    </style>
+</head>
+<body class="bg-surface font-body text-on-surface selection:bg-primary-container/30">
+<!-- TopNavBar -->
+<nav class="bg-stone-50/80 dark:bg-[#0c0f0f]/80 backdrop-blur-xl docked full-width top-0 z-50 sticky shadow-[0_24px_48px_-12px_rgba(253,139,0,0.06)]">
+<div class="flex justify-between items-center px-8 py-4 max-w-[1440px] mx-auto w-full">
+<div class="text-2xl font-black italic text-[#0c0f0f] dark:text-stone-50 font-headline">SkillBridge</div>
+<div class="hidden md:flex items-center gap-8">
+<a class="font-['Plus_Jakarta_Sans'] font-bold tracking-tight text-[#fd8b00] border-b-2 border-[#fd8b00] pb-1 hover:scale-105 transition-all duration-300" href="#">Find Jobs</a>
+<a class="font-['Plus_Jakarta_Sans'] font-bold tracking-tight text-stone-600 dark:text-stone-400 hover:text-[#fd8b00] transition-colors hover:scale-105 transition-all duration-300" href="#">Hire Talent</a>
+<a class="font-['Plus_Jakarta_Sans'] font-bold tracking-tight text-stone-600 dark:text-stone-400 hover:text-[#fd8b00] transition-colors hover:scale-105 transition-all duration-300" href="#">Dashboard</a>
+<a class="font-['Plus_Jakarta_Sans'] font-bold tracking-tight text-stone-600 dark:text-stone-400 hover:text-[#fd8b00] transition-colors hover:scale-105 transition-all duration-300" href="#">Impact</a>
+</div>
+<div class="flex items-center gap-6">
+<div class="hidden lg:block relative">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-stone-400">search</span>
+<input class="bg-surface-container-low border-none rounded-full pl-10 pr-4 py-2 text-sm focus:ring-2 focus:ring-primary-container w-64" placeholder="Search skills..." type="text"/>
+</div>
+<button class="bg-primary-container text-on-primary-container font-headline font-bold px-6 py-2.5 rounded-lg hover:scale-105 active:scale-95 transition-all">Post a Job</button>
+</div>
+</div>
+<div class="bg-stone-100 dark:bg-stone-900 h-[1px] w-full opacity-10"></div>
+</nav>
+<!-- Cinematic Hero -->
+<section class="relative min-h-[921px] flex items-center overflow-hidden bg-inverse-surface">
+<div class="absolute inset-0 z-0 opacity-40">
+<img class="w-full h-full object-cover" data-alt="Modern high-end office interior with glass walls and warm atmospheric lighting, focused young professionals collaborating in background" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCVtzoNlrJWkseBbMlB4rSzyUFAnwyju5E8iMGpzPCMY3lHTEFj0bOE5dtvYbfE9YejyoNUmJPUtYOFMBUkARh4VNz_JNYlz5XjEes6OBh8KvJj-Xkb211XQqUZ2XjYCMMN-by0ZRFyy04iVlNH5s6Dvn98wEVGelrAl9CqemdpRr8Ch25fBJNuGaVwszlVshQrC4BARutk0e54P34z0DM1sZQQrbYA5BP_jc2u_CRbPdLfAmryR6Q13iQh8f4nEmCockUyRd4i6rQ"/>
+<div class="absolute inset-0 bg-gradient-to-r from-inverse-surface via-inverse-surface/60 to-transparent"></div>
+</div>
+<div class="relative z-10 max-w-7xl mx-auto px-8 py-24 grid lg:grid-cols-12 gap-12 items-center">
+<div class="lg:col-span-8">
+<span class="inline-block text-primary-fixed font-headline font-bold tracking-[0.2em] uppercase mb-6 text-sm">Empowering Local Economies</span>
+<h1 class="text-6xl md:text-8xl font-headline font-extrabold text-white leading-[1.05] tracking-tighter mb-8">
+                    Your Skills <span class="text-primary-container italic">Deserve</span> Work — Not Silence
+                </h1>
+<p class="text-xl text-stone-300 max-w-2xl mb-12 font-body leading-relaxed">
+                    Bridging the gap between untaped local talent and industries ready to grow. SkillBridge is where potential meets purpose through curated kinetic connections.
+                </p>
+<div class="flex flex-wrap gap-4">
+<button class="bg-primary-container text-on-primary-container px-10 py-5 rounded-lg font-headline font-black text-lg hover:scale-105 active:scale-95 transition-all shadow-2xl shadow-primary-container/20">Start Your Journey</button>
+<button class="bg-white/10 backdrop-blur-md text-white border border-white/20 px-10 py-5 rounded-lg font-headline font-bold text-lg hover:bg-white/20 transition-all">Explore Impact</button>
+</div>
+</div>
+</div>
+<div class="absolute bottom-0 right-0 w-1/3 h-2/3 hidden lg:block">
+<div class="relative w-full h-full">
+<img class="absolute bottom-0 right-0 w-full h-full object-cover rounded-tl-[100px] border-l-8 border-t-8 border-primary-container/20 translate-x-12 translate-y-12" data-alt="Professional young creative worker looking confidently at camera in a bright minimalist design studio" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAuVLgqJliNdlEr1fZMI8ca_oMWnFL1b-evLdixrkkHkHuyXTS9xLweZnB3QzPb0GsiEccn-Cm45LDM2xDoG1xj5SO4ouLl9XVBQUXFP_iorq9R4senJMNoz_XYwHAz_g11ghyVivZ1qmAPDoWuYvE74PK2u-gcKc-e3gBLYg3k47ct7T4bwv0w55GVtRJEhnv8oba3YNZ9JUdJ_2LCWs66jWkDKMsaPru0-QtI7YQTWsecjuLOc6HbDbK4h6ALRr9M_ufqWHs4sDc"/>
+</div>
+</div>
+</section>
+<!-- Problem Section: Animated Counters Meta -->
+<section class="py-32 bg-surface">
+<div class="max-w-7xl mx-auto px-8">
+<div class="grid md:grid-cols-3 gap-16 text-center">
+<div class="space-y-4">
+<div class="text-7xl font-headline font-black text-inverse-surface">62<span class="text-primary-container">%</span></div>
+<p class="text-stone-500 uppercase tracking-widest font-label font-bold text-xs">Unused Local Talent</p>
+<p class="text-sm text-stone-400 max-w-[200px] mx-auto">Qualified individuals waiting for the right industry connection.</p>
+</div>
+<div class="space-y-4 border-x border-stone-200 px-8">
+<div class="text-7xl font-headline font-black text-inverse-surface">12<span class="text-primary-container">k+</span></div>
+<p class="text-stone-500 uppercase tracking-widest font-label font-bold text-xs">Industry Gaps Filled</p>
+<p class="text-sm text-stone-400 max-w-[200px] mx-auto">Active bridges built between skilled youth and growing enterprises.</p>
+</div>
+<div class="space-y-4">
+<div class="text-7xl font-headline font-black text-inverse-surface">4.8<span class="text-primary-container">M</span></div>
+<p class="text-stone-500 uppercase tracking-widest font-label font-bold text-xs">Economic Impact</p>
+<p class="text-sm text-stone-400 max-w-[200px] mx-auto">Direct value injected back into community-led initiatives.</p>
+</div>
+</div>
+</div>
+</section>
+<!-- Role-Based Entry Cards: Bento Grid -->
+<section class="py-24 bg-surface-container-low">
+<div class="max-w-7xl mx-auto px-8">
+<div class="mb-20 text-center">
+<h2 class="text-5xl font-headline font-extrabold text-inverse-surface mb-4">Choose Your Path</h2>
+<p class="text-stone-500 max-w-xl mx-auto">Select the role that fits your goals and let our kinetic curator guide you to success.</p>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-4 gap-6">
+<!-- Youth Card -->
+<div class="md:col-span-2 group relative overflow-hidden rounded-xl h-[400px] cursor-pointer">
+<img class="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" data-alt="Diverse group of university students smiling and collaborating in a vibrant modern campus common area" src="https://lh3.googleusercontent.com/aida-public/AB6AXuD6j52Xp-bD3bUhi9FZX_0nZQJjvzRjd7FueR5eZAlEffdquZqXm3pO6qrVVkaHDxl5O9FjqnLYwnWvBoV87Qqzj0ZOd7gR-As53qSgErvuw1y-Zl8BMtokKC2-K43nBRDBikh_PO3FOAExHjEP1fPmrH9mIJpcs4PVvZzdMn0X_3p4UXhQ3gip8J682NWe8rl8Qx4akbllLnRGuvsud17ucMBWSRc1CBOO_CZ-9F7u5bjHa6bImt1wm99RhFD14janCswj_o8T-mI"/>
+<div class="absolute inset-0 bg-gradient-to-t from-inverse-surface via-transparent to-transparent opacity-80"></div>
+<div class="absolute bottom-0 left-0 p-8 w-full translate-y-4 group-hover:translate-y-0 transition-transform duration-300">
+<span class="bg-primary-container text-on-primary-container px-3 py-1 rounded text-[10px] font-black uppercase tracking-tighter">For Talent</span>
+<h3 class="text-3xl font-headline font-extrabold text-white mt-2">Youth</h3>
+<p class="text-white/70 mt-2 opacity-0 group-hover:opacity-100 transition-opacity">Land your first professional role and kickstart your career legacy.</p>
+</div>
+</div>
+<!-- Employer Card -->
+<div class="group relative overflow-hidden rounded-xl h-[400px] cursor-pointer">
+<img class="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" data-alt="Professional office environment with a focus on a high-end laptop and architectural blueprints on a wooden desk" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCUO3v4_fidNKQg3NLwo_lYhg6lRZ3NBCsd6S_vNbVzmyVYJthGOYVz0-NOSjOt6Kpl1FRjBaY2D5wahG_k_0gyqUBop1MyMFJ6-yFEUwIO4lOeMm79qFyg4i3PUyhVEJ9s_dYRclsJqghqCs2gfTVg6TsgxFIQYsRO-kBeT2OkSPcOSCkyKQXkbZ6j8ay8pdvJqnaHq1IlJ_eSj6_-Cm4Ox4ouJLl_NGuZRWL7vEpEfZtLvHZ8_VtprQuwgbFbjCRAM1AA3TPOuD8"/>
+<div class="absolute inset-0 bg-gradient-to-t from-[#8c4a00] via-transparent to-transparent opacity-60"></div>
+<div class="absolute bottom-0 left-0 p-8 w-full">
+<h3 class="text-2xl font-headline font-extrabold text-white">Employer</h3>
+<p class="text-white/70 text-sm mt-1">Hire vetted local talent.</p>
+</div>
+</div>
+<!-- Volunteer Card -->
+<div class="group relative overflow-hidden rounded-xl h-[400px] cursor-pointer">
+<img class="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" data-alt="Group of volunteers working together in a community garden, sunbeams filtering through trees" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAJVaWJ6Ybu6k0WH0N4_UIfzPPbcKjzFXV2yB0EKdFMEe6UzeHT-cP7XsVhFPWb5T70HjOCUMEB1rpg5WCFF8xIz4C2LCuaQKjO9aebFawS8VtWL9cWr5d8abpxXLUuOLpu6E8BSLkKAwz6jy-TjfUYEAm8kdVQUchL-aY9V-R2WmZ17yIvsZKTaJl1xX1-bjvVRwfX17WelhI-EdWczfMM0idpsOvbxUkJ0UcLY55Sz9ZtaIrZEmUBEZsemedMbfvP9iN1VkCb4W8"/>
+<div class="absolute inset-0 bg-gradient-to-t from-inverse-surface via-transparent to-transparent opacity-80"></div>
+<div class="absolute bottom-0 left-0 p-8 w-full">
+<h3 class="text-2xl font-headline font-extrabold text-white">Volunteer</h3>
+<p class="text-white/70 text-sm mt-1">Give back to the future.</p>
+</div>
+</div>
+<!-- Learner Card (New Row / Bento Logic) -->
+<div class="md:col-span-4 group relative overflow-hidden rounded-xl h-[200px] cursor-pointer flex items-center bg-inverse-surface p-8">
+<div class="relative z-10 w-full flex justify-between items-center">
+<div>
+<h3 class="text-3xl font-headline font-extrabold text-white">Continuous Learner</h3>
+<p class="text-primary-fixed-dim font-medium">Access exclusive masterclasses and certifications.</p>
+</div>
+<span class="material-symbols-outlined text-primary-container text-5xl">trending_up</span>
+</div>
+<div class="absolute right-0 top-0 w-1/2 h-full opacity-20 pointer-events-none">
+<img class="w-full h-full object-cover" data-alt="Abstract tech background with digital glowing nodes and connection lines" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAq2Rh74M1dFDDAqsI34frFRFoVKN5-P_T5yWRb42j1eyI5jdTrCwiKVb2bwAlpz6IcWlAtIcHLF1LT7IUAWzi4w_fXoNUyHMwipeNk1B2DF2xBlDLwL-1Qdz2wwHNmf3tPrcYaQv82WHzJl5cSgubRlF1WZzKzvHznflFGAvs4xNNNj697dhiyBMWXYS0IP9KjIoy5d8l0x6AX8Vg5nlRx5n7MLs7vs8eKpIOhN5UQPHpcRpSDRTRiubq_o9jeEfC8zxWi0_IR0ZA"/>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- How it Works: Editorial Flow -->
+<section class="py-32 bg-surface">
+<div class="max-w-7xl mx-auto px-8">
+<div class="flex flex-col lg:flex-row gap-20 items-center">
+<div class="lg:w-1/2">
+<div class="sticky top-32">
+<h2 class="text-6xl font-headline font-black text-inverse-surface leading-none mb-8">The Kinetic <br/><span class="text-primary-container">Workflow</span></h2>
+<p class="text-xl text-stone-500 leading-relaxed mb-12">We don't just match resumes to job titles. We curate connections based on potential, cultural fit, and community impact.</p>
+<div class="flex gap-4">
+<button class="p-4 rounded-full border border-stone-200 hover:border-primary transition-colors">
+<span class="material-symbols-outlined">arrow_downward</span>
+</button>
+<div class="h-[1px] w-24 bg-stone-200 self-center"></div>
+<p class="self-center font-label text-xs uppercase tracking-widest text-stone-400">Scroll to explore</p>
+</div>
+</div>
+</div>
+<div class="lg:w-1/2 space-y-24">
+<!-- Step 1 -->
+<div class="relative pl-16">
+<div class="absolute left-0 top-0 text-5xl font-headline font-black text-primary-container/20 italic">01</div>
+<h4 class="text-2xl font-headline font-bold text-inverse-surface mb-4">Skill Mapping</h4>
+<p class="text-stone-500 leading-relaxed">Our AI analyzes not just your past experience, but your latent potential and soft-skill strengths that traditional platforms miss.</p>
+<div class="mt-8 aspect-video rounded-xl overflow-hidden shadow-xl">
+<img class="w-full h-full object-cover" data-alt="Clean data visualization dashboard with orange accent lines and modern minimalist interface" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDgWYBv_CT8ebVZXylVxRboiKu1YEihFNZ8sz4Eh7UCtFF4nrCeE74xn6l-IEYabnyF7v5TkUg_dfneep-2xMzeFWyFYHAStWDtPOn3maZUQj9KRChbiSqFZxfXCcm1dCgT6NjQlusMRcR2DTX24PgbnAFgLmPik5cUwAe9KOmBnyRD7RzF_SCqCJ7M3di_jcU4ITNOvoxA5uzDosm0zjcu_Uy0valBFSxiYRyb1BUctWMbzm60WAUbiXOb4qqM9DFlZoQyTQEsjI8"/>
+</div>
+</div>
+<!-- Step 2 -->
+<div class="relative pl-16">
+<div class="absolute left-0 top-0 text-5xl font-headline font-black text-primary-container/20 italic">02</div>
+<h4 class="text-2xl font-headline font-bold text-inverse-surface mb-4">Curated Bridges</h4>
+<p class="text-stone-500 leading-relaxed">Employers aren't just looking for workers; they're looking for partners. We curate the top 3 kinetic matches that ensure long-term success.</p>
+</div>
+<!-- Step 3 -->
+<div class="relative pl-16">
+<div class="absolute left-0 top-0 text-5xl font-headline font-black text-primary-container/20 italic">03</div>
+<h4 class="text-2xl font-headline font-bold text-inverse-surface mb-4">Impact Verification</h4>
+<p class="text-stone-500 leading-relaxed">Every placement is tracked for community economic impact, turning individual success into collective growth.</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Footer -->
+<footer class="bg-stone-100 dark:bg-stone-950 w-full py-20 px-8 mt-20 border-t border-stone-200 dark:border-stone-800/30">
+<div class="grid grid-cols-1 md:grid-cols-4 gap-12 max-w-7xl mx-auto">
+<div class="space-y-6">
+<div class="text-xl font-black text-stone-900 dark:text-stone-50 font-headline">SkillBridge</div>
+<p class="text-stone-500 text-sm leading-relaxed max-w-xs">Connecting the next generation of builders with the industries of tomorrow. Premium curation for professional excellence.</p>
+</div>
+<div class="space-y-4">
+<h5 class="font-headline font-bold text-stone-900 dark:text-stone-100 uppercase text-xs tracking-widest">Platform</h5>
+<ul class="space-y-2">
+<li><a class="font-['Plus_Jakarta_Sans'] text-xs uppercase tracking-widest text-stone-500 hover:text-[#fd8b00] transition-opacity duration-300" href="#">Find Jobs</a></li>
+<li><a class="font-['Plus_Jakarta_Sans'] text-xs uppercase tracking-widest text-stone-500 hover:text-[#fd8b00] transition-opacity duration-300" href="#">Hire Talent</a></li>
+<li><a class="font-['Plus_Jakarta_Sans'] text-xs uppercase tracking-widest text-stone-500 hover:text-[#fd8b00] transition-opacity duration-300" href="#">Learning Hub</a></li>
+</ul>
+</div>
+<div class="space-y-4">
+<h5 class="font-headline font-bold text-stone-900 dark:text-stone-100 uppercase text-xs tracking-widest">Resources</h5>
+<ul class="space-y-2">
+<li><a class="font-['Plus_Jakarta_Sans'] text-xs uppercase tracking-widest text-stone-500 hover:text-[#fd8b00] transition-opacity duration-300" href="#">Impact Report</a></li>
+<li><a class="font-['Plus_Jakarta_Sans'] text-xs uppercase tracking-widest text-stone-500 hover:text-[#fd8b00] transition-opacity duration-300" href="#">Legal</a></li>
+<li><a class="font-['Plus_Jakarta_Sans'] text-xs uppercase tracking-widest text-stone-500 hover:text-[#fd8b00] transition-opacity duration-300" href="#">Careers</a></li>
+<li><a class="font-['Plus_Jakarta_Sans'] text-xs uppercase tracking-widest text-stone-500 hover:text-[#fd8b00] transition-opacity duration-300" href="#">Contact</a></li>
+</ul>
+</div>
+<div class="space-y-4">
+<h5 class="font-headline font-bold text-stone-900 dark:text-stone-100 uppercase text-xs tracking-widest">Newsletter</h5>
+<p class="text-xs text-stone-500">Get the latest insights on the future of work.</p>
+<div class="flex gap-2">
+<input class="bg-white dark:bg-stone-900 border-none rounded px-4 py-2 text-xs w-full focus:ring-1 focus:ring-primary-container" placeholder="Email" type="email"/>
+<button class="bg-inverse-surface text-white px-4 py-2 rounded text-xs font-bold hover:bg-primary transition-colors">Join</button>
+</div>
+</div>
+</div>
+<div class="max-w-7xl mx-auto mt-20 pt-8 border-t border-stone-200 dark:border-stone-800 flex flex-col md:flex-row justify-between gap-4">
+<p class="font-['Plus_Jakarta_Sans'] text-xs uppercase tracking-widest text-stone-500">© 2024 SkillBridge Kinetic. Bridging gaps, building futures.</p>
+<div class="flex gap-6">
+<span class="material-symbols-outlined text-stone-400 cursor-pointer hover:text-primary transition-colors">public</span>
+<span class="material-symbols-outlined text-stone-400 cursor-pointer hover:text-primary transition-colors">hub</span>
+<span class="material-symbols-outlined text-stone-400 cursor-pointer hover:text-primary transition-colors">rocket_launch</span>
+</div>
+</div>
+</footer>
+</body></html>

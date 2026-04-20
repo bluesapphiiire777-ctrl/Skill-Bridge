@@ -1,0 +1,464 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>SkillBridge | Volunteer Oversight Dashboard</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@200;300;400;500;600;700;800&amp;family=Manrope:wght@200;300;400;500;600;700;800&amp;display=swap"
+        rel="stylesheet" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+        rel="stylesheet" />
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-primary-fixed-variant": "#512800",
+                        "on-error-container": "#520c00",
+                        "secondary-dim": "#4d4f58",
+                        "on-background": "#2d2f2f",
+                        "on-surface": "#2d2f2f",
+                        "secondary-container": "#e1e1ed",
+                        "primary-dim": "#7b4000",
+                        "surface-tint": "#8c4a00",
+                        "error": "#b02500",
+                        "surface-dim": "#d3d5d5",
+                        "surface-container-lowest": "#ffffff",
+                        "on-secondary": "#f2f2fd",
+                        "surface-variant": "#dbdddd",
+                        "on-tertiary-fixed": "#453600",
+                        "tertiary-fixed": "#ffd33a",
+                        "inverse-primary": "#fd8b00",
+                        "on-surface-variant": "#5a5c5c",
+                        "on-primary-fixed": "#180800",
+                        "outline": "#767777",
+                        "tertiary": "#6f5900",
+                        "on-primary": "#fff0e7",
+                        "surface-bright": "#f6f6f6",
+                        "error-container": "#f95630",
+                        "surface-container-highest": "#dbdddd",
+                        "tertiary-container": "#ffd33a",
+                        "on-tertiary-fixed-variant": "#675200",
+                        "tertiary-fixed-dim": "#efc52b",
+                        "on-secondary-fixed-variant": "#595b64",
+                        "surface-container": "#e7e8e8",
+                        "primary-container": "#fd8b00",
+                        "on-secondary-fixed": "#3d3f48",
+                        "background": "#f6f6f6",
+                        "tertiary-dim": "#614d00",
+                        "surface": "#f6f6f6",
+                        "inverse-on-surface": "#9c9d9d",
+                        "on-primary-container": "#442100",
+                        "primary-fixed-dim": "#ea8000",
+                        "on-error": "#ffefec",
+                        "primary-fixed": "#fd8b00",
+                        "surface-container-high": "#e1e3e3",
+                        "primary": "#8c4a00",
+                        "surface-container-low": "#f0f1f1",
+                        "on-secondary-container": "#50515a",
+                        "error-dim": "#b92902",
+                        "inverse-surface": "#0c0f0f",
+                        "on-tertiary": "#fff2d3",
+                        "secondary-fixed-dim": "#d3d3df",
+                        "outline-variant": "#acadad",
+                        "secondary": "#595b64",
+                        "on-tertiary-container": "#5c4900",
+                        "secondary-fixed": "#e1e1ed"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.5rem",
+                        "lg": "0.5rem",
+                        "xl": "1.5rem",
+                        "full": "9999px"
+                    },
+                    "fontFamily": {
+                        "headline": ["Plus Jakarta Sans"],
+                        "body": ["Manrope"],
+                        "label": ["Manrope"]
+                    }
+                },
+            },
+        }
+    </script>
+    <style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            vertical-align: middle;
+        }
+
+        body {
+            font-family: 'Manrope', sans-serif;
+        }
+
+        h1,
+        h2,
+        h3,
+        h4 {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+        }
+
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+        }
+    </style>
+</head>
+
+<body class="bg-surface text-on-surface selection:bg-primary-container selection:text-on-primary-container">
+    <!-- TopNavBar -->
+    <header
+        class="bg-stone-50/80 dark:bg-[#0c0f0f]/80 backdrop-blur-xl docked full-width top-0 z-50 sticky shadow-[0_24px_48px_-12px_rgba(253,139,0,0.06)]">
+        <div class="flex justify-between items-center px-8 py-4 max-w-[1440px] mx-auto w-full">
+            <div class="flex items-center gap-8">
+                <a href="index.html"
+                    class="text-2xl font-black italic text-[#0c0f0f] dark:text-stone-50 font-['Plus_Jakarta_Sans'] tracking-tight">SkillBridge</a>
+                <nav
+                    class="hidden md:flex items-center gap-6 font-['Plus_Jakarta_Sans'] font-bold tracking-tight text-sm">
+                    <a class="text-stone-600 dark:text-stone-400 hover:text-[#fd8b00] transition-colors hover:scale-105 transition-all duration-300"
+                        href="match.html">Find Jobs</a>
+                    <a class="text-stone-600 dark:text-stone-400 hover:text-[#fd8b00] transition-colors hover:scale-105 transition-all duration-300"
+                        href="hire-talent.html">Hire Talent</a>
+                    <a class="text-[#fd8b00] border-b-2 border-[#fd8b00] pb-1 hover:scale-105 transition-all duration-300"
+                        href="dashboard.html">Dashboard</a>
+                    <a class="text-stone-600 dark:text-stone-400 hover:text-[#fd8b00] transition-colors hover:scale-105 transition-all duration-300"
+                        href="community.html">Impact</a>
+                </nav>
+            </div>
+            <div class="flex items-center gap-4">
+                <a href="post-job.html"
+                    class="kinetic-gradient text-stone-50 px-6 py-2.5 rounded-lg font-bold hover:scale-105 active:scale-95 transition-all shadow-lg">Post
+                    a Job</a>
+                <div data-dynamic="user-widget"></div>
+            </div>
+        </div>
+        <div class="bg-stone-100 dark:bg-stone-900 h-[1px] w-full opacity-10"></div>
+    </header>
+    <div class="flex max-w-[1440px] mx-auto min-h-[calc(100vh-80px)]">
+        <!-- SideNavBar -->
+        <aside
+            class="hidden lg:flex flex-col h-full w-72 p-6 gap-2 bg-stone-50 dark:bg-[#0c0f0f] border-r border-stone-200/10 sticky top-[80px]">
+            <div class="mb-8 px-4">
+                <h2 class="text-lg font-bold text-stone-900 dark:text-stone-100 font-['Plus_Jakarta_Sans']">Employer Hub
+                </h2>
+                <p class="text-xs text-stone-500 font-medium mt-1 uppercase tracking-wider">Active: 12 Local Leads</p>
+            </div>
+            <nav class="flex flex-col gap-1">
+                <a class="bg-stone-200/50 dark:bg-stone-800/50 text-[#fd8b00] rounded-lg px-4 py-3 flex items-center gap-3 font-['Plus_Jakarta_Sans'] text-sm font-medium hover:translate-x-1 duration-200 transition-all"
+                    href="dashboard.html">
+                    <span class="material-symbols-outlined">dashboard</span>
+                    Overview
+                </a>
+                <a class="text-stone-500 dark:text-stone-400 px-4 py-3 flex items-center gap-3 font-['Plus_Jakarta_Sans'] text-sm font-medium hover:bg-stone-100 dark:hover:bg-stone-800/30 hover:translate-x-1 duration-200 transition-all"
+                    href="match.html">
+                    <span class="material-symbols-outlined">work</span>
+                    My Jobs
+                </a>
+                <a class="text-stone-500 dark:text-stone-400 px-4 py-3 flex items-center gap-3 font-['Plus_Jakarta_Sans'] text-sm font-medium hover:bg-stone-100 dark:hover:bg-stone-800/30 hover:translate-x-1 duration-200 transition-all"
+                    href="community.html">
+                    <span class="material-symbols-outlined">chat_bubble</span>
+                    Messages
+                </a>
+                <a class="text-stone-500 dark:text-stone-400 px-4 py-3 flex items-center gap-3 font-['Plus_Jakarta_Sans'] text-sm font-medium hover:bg-stone-100 dark:hover:bg-stone-800/30 hover:translate-x-1 duration-200 transition-all"
+                    href="admin.html">
+                    <span class="material-symbols-outlined">verified</span>
+                    Assessments
+                </a>
+                <a class="text-stone-500 dark:text-stone-400 px-4 py-3 flex items-center gap-3 font-['Plus_Jakarta_Sans'] text-sm font-medium hover:bg-stone-100 dark:hover:bg-stone-800/30 hover:translate-x-1 duration-200 transition-all"
+                    href="profile-creation.html">
+                    <span class="material-symbols-outlined">settings</span>
+                    Settings
+                </a>
+            </nav>
+            <div class="mt-auto p-4 bg-primary/5 rounded-xl border border-primary/10">
+                <p class="text-xs font-bold text-primary mb-2 uppercase tracking-tight">Kinetic Premium</p>
+                <p class="text-xs text-on-surface-variant mb-4">Unlock advanced analytics and bulk approvals.</p>
+                <button
+                    class="w-full py-2 text-xs font-black bg-primary text-on-primary rounded-lg hover:opacity-90 transition-opacity uppercase tracking-widest">Upgrade
+                    to Pro</button>
+            </div>
+        </aside>
+        <!-- Main Content Canvas -->
+        <main class="flex-1 p-8 bg-surface-bright">
+            <!-- Hero Header Section -->
+            <section class="mb-12">
+                <div class="flex justify-between items-end mb-8">
+                    <div class="max-w-2xl">
+                        <span class="text-primary font-bold text-sm tracking-widest uppercase mb-2 block">Volunteer
+                            Oversight</span>
+                        <h1 class="text-5xl font-black text-inverse-surface tracking-tighter leading-none mb-4">Command
+                            <span class="text-primary-container">Center.</span>
+                        </h1>
+                        <p class="text-on-surface-variant text-lg">Real-time moderation and rapid synchronization for
+                            the SkillBridge ecosystem.</p>
+                    </div>
+                    <div class="flex gap-3">
+                        <div class="text-right">
+                            <p class="text-2xl font-black text-inverse-surface">98.4%</p>
+                            <p class="text-[10px] uppercase font-bold text-on-surface-variant tracking-widest">System
+                                Health</p>
+                        </div>
+                        <div class="h-12 w-[1px] bg-outline-variant/30 mx-2"></div>
+                        <div class="text-right">
+                            <p class="text-2xl font-black text-[#fd8b00]">12m</p>
+                            <p class="text-[10px] uppercase font-bold text-on-surface-variant tracking-widest">Avg
+                                Response</p>
+                        </div>
+                    </div>
+                </div>
+                <!-- Community Pulse Bento Grid -->
+                <div class="grid grid-cols-1 md:grid-cols-4 gap-6">
+                    <div
+                        class="md:col-span-2 p-8 bg-surface-container-lowest rounded-xl shadow-sm border border-outline-variant/5 flex flex-col justify-between overflow-hidden relative group">
+                        <div class="relative z-10">
+                            <p class="text-xs font-bold text-primary uppercase tracking-widest mb-1">Community Pulse</p>
+                            <h3 class="text-3xl font-black text-inverse-surface tracking-tight">Active Engagement</h3>
+                            <div class="flex items-center gap-2 mt-4">
+                                <span class="h-2 w-2 rounded-full bg-primary-container animate-pulse"></span>
+                                <p class="text-sm font-medium text-on-surface-variant">Live metrics from 24 active hubs
+                                </p>
+                            </div>
+                        </div>
+                        <div class="mt-8 flex items-baseline gap-4 relative z-10">
+                            <div class="h-16 w-3 bg-primary-container/20 rounded-full"></div>
+                            <div class="h-24 w-3 bg-primary-container/40 rounded-full"></div>
+                            <div class="h-32 w-3 bg-primary-container rounded-full"></div>
+                            <div class="h-20 w-3 bg-primary-container/60 rounded-full"></div>
+                            <div class="h-28 w-3 bg-primary-container/80 rounded-full"></div>
+                        </div>
+                        <span
+                            class="material-symbols-outlined absolute -right-4 -bottom-4 text-9xl opacity-[0.03] rotate-12 group-hover:rotate-0 transition-transform duration-700">analytics</span>
+                    </div>
+                    <div class="p-8 bg-inverse-surface text-stone-50 rounded-xl flex flex-col justify-between">
+                        <span class="material-symbols-outlined text-primary-container text-4xl">bolt</span>
+                        <div>
+                            <h4 class="text-4xl font-black mb-1">42</h4>
+                            <p class="text-xs uppercase font-bold text-stone-400 tracking-widest">Pending Skill Cards
+                            </p>
+                        </div>
+                    </div>
+                    <div
+                        class="p-8 bg-surface-container-low rounded-xl border border-outline-variant/10 flex flex-col justify-between">
+                        <div class="flex -space-x-3">
+                            <img class="w-10 h-10 rounded-full border-2 border-surface shadow-sm"
+                                src="https://lh3.googleusercontent.com/aida-public/AB6AXuBqnnZ-rHOvMjgu-qje-hhRT7bRi-o_uQcIZ0v1tcJ7JgsiPdg00gzsiIr0JGifUKRylRegVqOftL_gzsxc_RwcVnZr7I2MPcVeYLTlU9XslHu7lP2ScFBPlEMOJf60YYbcKWijAAEBl1YDw15Lw2OzwUgZNM684ZwARnO7sEK0-f1y1k4lVoSY2t_KQCtx7UH4cqbk6dvfxLLlaXM5R4BydnQgE9EbvB5JVfXfKE-E2lJiJvhg_NQPmnIrYtwbGLXSQ8KFGmo7CF8" />
+                            <img class="w-10 h-10 rounded-full border-2 border-surface shadow-sm"
+                                src="https://lh3.googleusercontent.com/aida-public/AB6AXuAmghL1kg4y4wK23pRcaqawFUzpFJK01WvcMhYaDwpRwAkF0PIF5Ao_hBflleWekv9X_7S-woNVp4gZtyieKGAFTgqTUKzAM_nI3vw8OU7_HTBaoNP9ZIdeUcWOICJOOMcmIltywvRlqvsul0-Vgj7RcWss1JU3wFHXhfVgWUhCfF_5rpqLa3NivTvOEANn_CfQgIYZ1BcNoDmL4aMPK1iUln2OPn3fpK_vTZKZwQp5KCphkxmSqL51rw4HvuDz8Dr4jR2JojbHYPw" />
+                            <img class="w-10 h-10 rounded-full border-2 border-surface shadow-sm"
+                                src="https://lh3.googleusercontent.com/aida-public/AB6AXuAf3g4vQnbWsn2UygxEWXhJaZDo-faq_yxF7SdBG_JMlvcuZ-LnrgDodrWbhXgg7mySphxdjj-TLg5ADhW5bYXhI9vLyC0LxmeOVKyQzrDBE5zlNL8_cwrvc71vNvwGVGVhu71nxgNOCjOtEJYqi7end3CJk62nR0CYFrP5TmkKYRQ2hRuVel38rjiWNOSBlaYUd0BrILJP8eI3bInhmwy0OzvPjc8e_LPxJoaVbhxdsYMDuo3Az1zkUdMdcm80Gd0sNpdOgbMTADc" />
+                            <div
+                                class="w-10 h-10 rounded-full bg-primary-container flex items-center justify-center text-[10px] font-black border-2 border-surface">
+                                +18</div>
+                        </div>
+                        <div>
+                            <h4 class="text-4xl font-black text-inverse-surface mb-1">11</h4>
+                            <p class="text-xs uppercase font-bold text-on-surface-variant tracking-widest">Job Post
+                                Queue</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            <!-- Approval Queues & Rapid Match Tools -->
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+                <!-- Approval Queue -->
+                <section class="lg:col-span-2">
+                    <div class="flex items-center justify-between mb-6">
+                        <h2 class="text-2xl font-black text-inverse-surface tracking-tight">Approval Queue</h2>
+                        <div class="flex gap-2">
+                            <button
+                                class="px-4 py-1.5 rounded-full bg-surface-container-high text-on-surface-variant text-xs font-bold hover:bg-primary-container hover:text-on-primary-container transition-colors">Skill
+                                Cards</button>
+                            <button
+                                class="px-4 py-1.5 rounded-full bg-surface-container-lowest text-on-surface-variant text-xs font-bold border border-outline-variant/15 hover:bg-primary-container hover:text-on-primary-container transition-colors">Job
+                                Posts</button>
+                        </div>
+                    </div>
+                    <div id="pending-approvals" class="space-y-4">
+                        <!-- Dynamic Content -->
+                    </div>
+                </section>
+                <!-- Rapid Match Tools -->
+                <section class="space-y-6">
+                    <div>
+                        <h2 class="text-2xl font-black text-inverse-surface tracking-tight mb-6">Rapid Match</h2>
+                        <div class="p-8 bg-surface-container-highest rounded-2xl relative overflow-hidden">
+                            <div class="relative z-10">
+                                <h3 class="text-xl font-bold text-inverse-surface mb-2">Auto-Sync Engine</h3>
+                                <p class="text-sm text-on-surface-variant mb-6">Our AI is currently matching 1,204
+                                    skills with 89 open positions.</p>
+                                <div class="space-y-4">
+                                    <div class="h-2 w-full bg-surface-container-low rounded-full overflow-hidden">
+                                        <div class="h-full w-2/3 bg-primary-container"></div>
+                                    </div>
+                                    <div class="flex justify-between text-[10px] font-black uppercase tracking-widest">
+                                        <span class="text-primary">Processing 67%</span>
+                                        <span class="text-on-surface-variant">Est 4m remaining</span>
+                                    </div>
+                                </div>
+                                <button
+                                    class="w-full mt-8 py-3 bg-inverse-surface text-stone-50 rounded-lg font-bold text-sm hover:scale-[1.02] active:scale-95 transition-all">Pause
+                                    Sync</button>
+                            </div>
+                            <span
+                                class="material-symbols-outlined absolute -right-6 -top-6 text-[160px] opacity-10 text-primary rotate-12">sync</span>
+                        </div>
+                    </div>
+                    <div class="p-6 bg-surface-container-lowest rounded-2xl border border-outline-variant/15">
+                        <h3 class="text-sm font-black uppercase tracking-widest text-on-surface-variant mb-4">Quick
+                            Actions</h3>
+                        <div class="grid grid-cols-2 gap-3">
+                            <button
+                                class="p-4 rounded-xl bg-surface-container flex flex-col items-center gap-2 hover:bg-primary-container/10 transition-colors">
+                                <span class="material-symbols-outlined text-primary">mail</span>
+                                <span class="text-[10px] font-bold uppercase tracking-tight">Bulk Invite</span>
+                            </button>
+                            <button
+                                class="p-4 rounded-xl bg-surface-container flex flex-col items-center gap-2 hover:bg-primary-container/10 transition-colors">
+                                <span class="material-symbols-outlined text-primary">report</span>
+                                <span class="text-[10px] font-bold uppercase tracking-tight">Flag Audit</span>
+                            </button>
+                            <button
+                                class="p-4 rounded-xl bg-surface-container flex flex-col items-center gap-2 hover:bg-primary-container/10 transition-colors">
+                                <span class="material-symbols-outlined text-primary">cloud_download</span>
+                                <span class="text-[10px] font-bold uppercase tracking-tight">Export PDF</span>
+                            </button>
+                            <button
+                                class="p-4 rounded-xl bg-surface-container flex flex-col items-center gap-2 hover:bg-primary-container/10 transition-colors">
+                                <span class="material-symbols-outlined text-primary">groups</span>
+                                <span class="text-[10px] font-bold uppercase tracking-tight">Hub Rules</span>
+                            </button>
+                        </div>
+                    </div>
+                </section>
+            </div>
+        </main>
+    </div>
+    <!-- Footer -->
+    <footer
+        class="bg-stone-100 dark:bg-stone-950 mt-20 border-t border-stone-200 dark:border-stone-800/30 w-full py-20 px-8">
+        <div class="grid grid-cols-1 md:grid-cols-4 gap-12 max-w-7xl mx-auto">
+            <div class="md:col-span-1">
+                <a href="index.html"
+                    class="text-xl font-black text-stone-900 dark:text-stone-50 font-['Plus_Jakarta_Sans'] italic">SkillBridge</a>
+                <p
+                    class="mt-4 text-xs font-['Plus_Jakarta_Sans'] uppercase tracking-widest text-stone-500 leading-relaxed">
+                    © 2024 SkillBridge Kinetic.<br />Bridging gaps, building futures.
+                </p>
+            </div>
+            <div>
+                <h4 class="text-xs font-black uppercase tracking-[0.2em] text-on-surface mb-6">Explore</h4>
+                <ul class="space-y-4">
+                    <li><a class="text-xs uppercase tracking-widest text-stone-500 hover:text-[#fd8b00] transition-colors"
+                            href="community.html">Impact Report</a></li>
+                    <li><a class="text-xs uppercase tracking-widest text-stone-500 hover:text-[#fd8b00] transition-colors"
+                            href="#">Legal</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4 class="text-xs font-black uppercase tracking-[0.2em] text-on-surface mb-6">Company</h4>
+                <ul class="space-y-4">
+                    <li><a class="text-xs uppercase tracking-widest text-stone-500 hover:text-[#fd8b00] transition-colors"
+                            href="#">Careers</a></li>
+                    <li><a class="text-xs uppercase tracking-widest text-stone-500 hover:text-[#fd8b00] transition-colors"
+                            href="#">Contact</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4 class="text-xs font-black uppercase tracking-[0.2em] text-on-surface mb-6">Newsletter</h4>
+                <div class="relative">
+                    <input
+                        class="w-full bg-transparent border-b-2 border-stone-200 dark:border-stone-800 py-2 text-xs font-bold focus:outline-none focus:border-[#fd8b00] transition-colors"
+                        placeholder="JOIN THE KINETIC" type="email" />
+                    <button class="absolute right-0 top-1/2 -translate-y-1/2 text-[#fd8b00]">
+                        <span class="material-symbols-outlined">arrow_forward</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </footer>
+    <script>
+        async function loadPendingItems() {
+            if (typeof SkillBridgeState === 'undefined') return;
+            await SkillBridgeState.init();
+
+            if (SkillBridgeState.currentRole !== 'Volunteer') {
+                alert('Access denied. Volunteers only.');
+                window.location.href = 'dashboard.html';
+                return;
+            }
+
+            const cardsRes = await SkillBridgeState.apiFetch('/skill-cards/pending');
+            const postsRes = await SkillBridgeState.apiFetch('/job-posts/pending');
+
+            const container = document.getElementById('pending-approvals');
+            if (!container) return;
+
+            let html = '';
+
+            if (cardsRes.success) {
+                cardsRes.cards.forEach(card => {
+                    html += renderAdminCard(card, 'skill-card');
+                });
+            }
+
+            if (postsRes.success) {
+                postsRes.posts.forEach(post => {
+                    html += renderAdminCard(post, 'job-post');
+                });
+            }
+
+            container.innerHTML = html || '<p class="col-span-full text-center py-12 text-on-surface-variant font-bold">No pending approvals at the moment.</p>';
+        }
+
+        function renderAdminCard(item, type) {
+            const isSkill = type === 'skill-card';
+            return `
+                <div class="bg-surface-container-lowest p-6 rounded-2xl border border-outline-variant/10 shadow-sm hover:shadow-xl transition-all duration-500 group">
+                    <div class="flex justify-between items-start mb-6">
+                        <div class="flex items-center gap-4">
+                            <div class="w-12 h-12 rounded-xl kinetic-gradient flex items-center justify-center text-white font-black">
+                                ${item.userId.name.charAt(0)}
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-inverse-surface leading-none">${item.userId.name}</h4>
+                                <p class="text-[10px] text-on-surface-variant uppercase font-bold tracking-widest mt-1">${isSkill ? 'Skill Card' : 'Job Post'}</p>
+                            </div>
+                        </div>
+                        <span class="px-3 py-1 bg-tertiary-container/30 text-tertiary rounded-full text-[10px] font-bold uppercase tracking-widest">Pending</span>
+                    </div>
+                    <h3 class="text-xl font-black text-inverse-surface tracking-tight mb-2">${item.title}</h3>
+                    <p class="text-sm text-on-surface-variant line-clamp-2 mb-6">${item.description}</p>
+                    <div class="flex gap-3">
+                        <button onclick="updateStatus('${item._id}', '${type}', 'approved')" class="flex-1 py-3 bg-primary-container text-on-primary-container rounded-lg font-bold text-xs hover:scale-[1.02] active:scale-95 transition-all">Approve</button>
+                        <button onclick="updateStatus('${item._id}', '${type}', 'rejected')" class="flex-1 py-3 bg-surface-container text-on-surface-variant rounded-lg font-bold text-xs hover:scale-[1.02] active:scale-95 transition-all">Reject</button>
+                    </div>
+                </div>
+            `;
+        }
+
+        async function updateStatus(id, type, status) {
+            const endpoint = type === 'skill-card' ? `/skill-cards/${id}/status` : `/job-posts/${id}/status`;
+            const res = await SkillBridgeState.apiFetch(endpoint, {
+                method: 'PATCH',
+                body: JSON.stringify({ status })
+            });
+
+            if (res.success) {
+                alert(`Item ${status} successfully!`);
+                loadPendingItems();
+            } else {
+                alert('Action failed: ' + res.message);
+            }
+        }
+
+        document.addEventListener('DOMContentLoaded', loadPendingItems);
+    </script>
+</body>
+
+</html>

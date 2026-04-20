@@ -1,0 +1,465 @@
+<!DOCTYPE html>
+<html class="light" lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>Hire Talent | SkillBridge</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet" />
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#8c4a00",
+                        "primary-container": "#fd8b00",
+                        "on-primary": "#fff0e7",
+                        "secondary": "#595b64",
+                        "background": "#f6f6f6",
+                        "surface": "#f6f6f6",
+                        "inverse-surface": "#0c0f0f",
+                        "outline": "#767777",
+                        "outline-variant": "#acadad",
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.5rem",
+                        "lg": "0.5rem",
+                        "xl": "1.5rem",
+                        "full": "9999px"
+                    },
+                    fontFamily: {
+                        "headline": ["Plus Jakarta Sans"],
+                        "body": ["Manrope"],
+                    }
+                },
+            },
+        }
+    </script>
+    <style>
+        .material-symbols-outlined { font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24; }
+        .kinetic-gradient { background: linear-gradient(135deg, #8c4a00 0%, #fd8b00 100%); }
+        .glass-shell { background: rgba(246, 246, 246, 0.8); backdrop-filter: blur(20px); }
+        body { font-family: 'Manrope', sans-serif; background-color: #f6f6f6; color: #2d2f2f; }
+        h1, h2, h3 { font-family: 'Plus Jakarta Sans', sans-serif; }
+        
+        @keyframes fade-up {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .animate-fade-up { animation: fade-up 0.6s ease-out forwards; }
+        .stagger-1 { animation-delay: 0.1s; }
+        .stagger-2 { animation-delay: 0.2s; }
+        .stagger-3 { animation-delay: 0.3s; }
+    </style>
+</head>
+<body class="overflow-x-hidden">
+    <script src="state.js"></script>
+
+    <!-- Navigation -->
+    <nav class="bg-stone-50/80 backdrop-blur-xl top-0 z-50 sticky shadow-sm">
+        <div class="flex justify-between items-center px-8 py-4 max-w-[1440px] mx-auto w-full">
+            <div class="flex items-center gap-12">
+                <a href="index.html" class="text-2xl font-black italic text-[#0c0f0f] font-['Plus_Jakarta_Sans']">SkillBridge</a>
+                <div class="hidden md:flex gap-8 font-['Plus_Jakarta_Sans'] font-bold">
+                    <a href="match.html" class="text-stone-600 hover:text-primary-container">Find Jobs</a>
+                    <a href="hire-talent.html" class="text-primary-container border-b-2 border-primary-container pb-1">Hire Talent</a>
+                    <a href="dashboard.html" class="text-stone-600 hover:text-primary-container">Dashboard</a>
+                    <a href="community.html" class="text-stone-600 hover:text-primary-container">Impact</a>
+                </div>
+            </div>
+            <div class="flex items-center gap-6">
+                <a href="post-job.html" class="kinetic-gradient text-white px-6 py-2.5 rounded-lg font-bold hover:scale-105 transition-all shadow-lg">Post a Job</a>
+                <div id="user-widget" data-dynamic="user-widget"></div>
+            </div>
+        </div>
+    </nav>
+
+    <div class="flex max-w-[1440px] mx-auto min-h-screen">
+        <!-- Sidebar -->
+        <aside class="hidden lg:flex flex-col h-full p-6 gap-2 w-72 bg-stone-50 border-r border-stone-200/10 sticky top-[73px]">
+            <nav class="flex flex-col gap-1 font-['Plus_Jakarta_Sans'] text-sm font-medium">
+                <a href="dashboard.html" class="text-stone-500 px-4 py-3 flex items-center gap-3 hover:bg-stone-100 rounded-lg transition-all"><span class="material-symbols-outlined">dashboard</span>Overview</a>
+                <a href="hire-talent.html" class="bg-stone-200/50 text-primary-container rounded-lg px-4 py-3 flex items-center gap-3"><span class="material-symbols-outlined">search</span>Hire Talent</a>
+                <a href="post-job.html" class="text-stone-500 px-4 py-3 flex items-center gap-3 hover:bg-stone-100 rounded-lg transition-all"><span class="material-symbols-outlined">work</span>Post Job</a>
+                <a href="match.html" class="text-stone-500 px-4 py-3 flex items-center gap-3 hover:bg-stone-100 rounded-lg transition-all"><span class="material-symbols-outlined">person_search</span>Find Jobs</a>
+                <a href="community.html" class="text-stone-500 px-4 py-3 flex items-center gap-3 hover:bg-stone-100 rounded-lg transition-all"><span class="material-symbols-outlined">groups</span>Community</a>
+                <a href="teach-learn.html" class="text-stone-500 px-4 py-3 flex items-center gap-3 hover:bg-stone-100 rounded-lg transition-all"><span class="material-symbols-outlined">school</span>Teach & Learn</a>
+                <a href="feedback.html" class="text-stone-500 px-4 py-3 flex items-center gap-3 hover:bg-stone-100 rounded-lg transition-all"><span class="material-symbols-outlined">star</span>Feedback</a>
+            </nav>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="flex-1 overflow-x-hidden">
+            <!-- 1. HERO SECTION -->
+            <section class="relative py-24 px-8 overflow-hidden">
+                <div class="absolute inset-0 kinetic-gradient opacity-5 -z-10"></div>
+                <div class="max-w-4xl mx-auto text-center">
+                    <h1 class="text-6xl md:text-7xl font-black text-inverse-surface tracking-tighter leading-none mb-6 animate-fade-up">
+                        Hire Local Talent, <span class="text-primary-container">Instantly</span>
+                    </h1>
+                    <p class="text-xl text-stone-600 mb-10 animate-fade-up stagger-1">
+                        Connect with verified skilled individuals in your community. No middleman, just pure talent ready to work.
+                    </p>
+                    <div class="flex justify-center gap-4 animate-fade-up stagger-2">
+                        <button onclick="document.getElementById('talent-listing').scrollIntoView({behavior: 'smooth'})" 
+                                class="kinetic-gradient text-white px-8 py-4 rounded-xl font-bold text-lg hover:scale-105 transition-all shadow-xl">
+                            Browse Talent
+                        </button>
+                        <a href="post-job.html" class="bg-white border-2 border-primary-container text-primary-container px-8 py-4 rounded-xl font-bold text-lg hover:bg-stone-50 transition-all">
+                            Post a Job
+                        </a>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 2. FILTER & SEARCH SECTION -->
+            <section class="py-12 px-8 sticky top-[73px] z-40 glass-shell border-y border-stone-200/10">
+                <div class="max-w-6xl mx-auto flex flex-col md:flex-row gap-6">
+                    <div class="flex-1 relative">
+                        <span class="material-symbols-outlined absolute left-4 top-1/2 -translate-y-1/2 text-stone-400">search</span>
+                        <input type="text" id="talent-search" placeholder="Search by skill (e.g. Plumbing, Tutoring...)" 
+                               class="w-full pl-12 pr-6 py-4 rounded-xl border-stone-200 focus:ring-primary-container focus:border-primary-container shadow-sm text-lg">
+                    </div>
+                    <div class="flex gap-4">
+                        <select id="filter-skill-type" class="rounded-xl border-stone-200 focus:ring-primary-container focus:border-primary-container px-6 py-4">
+                            <option value="">All Skills</option>
+                            <option value="Technical">Technical</option>
+                            <option value="Creative">Creative</option>
+                            <option value="Labor">Labor</option>
+                            <option value="Education">Education</option>
+                        </select>
+                        <select id="filter-availability" class="rounded-xl border-stone-200 focus:ring-primary-container focus:border-primary-container px-6 py-4">
+                            <option value="">Availability</option>
+                            <option value="Full-time">Full-time</option>
+                            <option value="Part-time">Part-time</option>
+                            <option value="Weekend">Weekend</option>
+                        </select>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 3. TALENT LISTING SECTION -->
+            <section id="talent-listing" class="py-16 px-8 bg-stone-50">
+                <div class="max-w-6xl mx-auto">
+                    <div class="flex justify-between items-end mb-12">
+                        <div>
+                            <h2 class="text-4xl font-black tracking-tight">Available Talent</h2>
+                            <p class="text-stone-500">Discover skilled individuals ready to start</p>
+                        </div>
+                        <div class="text-sm font-bold text-stone-400 uppercase tracking-widest" id="talent-count">0 Results</div>
+                    </div>
+                    
+                    <div id="talent-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                        <!-- Talent Cards will be injected here -->
+                    </div>
+                </div>
+            </section>
+
+            <!-- 5. QUICK MATCH SECTION -->
+            <section class="py-20 px-8 bg-white overflow-hidden">
+                <div class="max-w-6xl mx-auto">
+                    <h2 class="text-3xl font-black mb-8 flex items-center gap-3">
+                        <span class="material-symbols-outlined text-primary-container">bolt</span>
+                        Quick Matches
+                    </h2>
+                    <div id="quick-match-scroll" class="flex gap-6 overflow-x-auto pb-8 scrollbar-hide">
+                        <!-- Horizontal scroll cards will be injected here -->
+                    </div>
+                </div>
+            </section>
+
+            <!-- 6. LOCATION-BASED TALENT -->
+            <section class="py-20 px-8 bg-stone-900 text-white rounded-[3rem] mx-8 my-12 overflow-hidden relative">
+                <div class="absolute inset-0 opacity-10">
+                    <div class="w-full h-full bg-[url('https://www.transparenttextures.com/patterns/carbon-fibre.png')]"></div>
+                </div>
+                <div class="max-w-6xl mx-auto relative z-10 flex flex-col md:flex-row items-center gap-16">
+                    <div class="flex-1">
+                        <h2 class="text-5xl font-black mb-6 leading-tight">Find Talent in <span class="text-primary-container">Your Neighborhood</span></h2>
+                        <p class="text-stone-400 text-lg mb-8">SkillBridge uses hyperlocal data to connect you with talent just blocks away. Reduce commute times and build community wealth.</p>
+                        <div id="location-clusters" class="grid grid-cols-2 gap-4">
+                            <!-- Clusters will be injected here -->
+                        </div>
+                    </div>
+                    <div class="flex-1 w-full aspect-square bg-stone-800 rounded-3xl border border-white/10 flex items-center justify-center relative group">
+                        <div class="text-center">
+                            <span class="material-symbols-outlined text-6xl text-primary-container animate-bounce">location_on</span>
+                            <p class="mt-4 font-bold">Interactive Map Discovery</p>
+                            <p class="text-xs text-stone-500">Coming soon to your area</p>
+                        </div>
+                        <!-- Decorative Map Elements -->
+                        <div class="absolute top-1/4 left-1/4 w-4 h-4 bg-primary-container rounded-full animate-ping"></div>
+                        <div class="absolute bottom-1/3 right-1/4 w-4 h-4 bg-primary-container rounded-full animate-ping stagger-2"></div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 8. TRUST & FEEDBACK SECTION -->
+            <section class="py-20 px-8">
+                <div class="max-w-6xl mx-auto">
+                    <div class="text-center mb-16">
+                        <h2 class="text-4xl font-black mb-4">Trusted by the Community</h2>
+                        <p class="text-stone-500">See what others are saying about our skilled professionals</p>
+                    </div>
+                    <div id="feedback-grid" class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                        <!-- Feedback cards will be injected here -->
+                    </div>
+                </div>
+            </section>
+
+            <!-- 7. CALL-TO-ACTION SECTION -->
+            <section class="py-24 px-8 text-center bg-stone-100">
+                <div class="max-w-3xl mx-auto">
+                    <h2 class="text-4xl font-black mb-6">Still didn't find the right person?</h2>
+                    <p class="text-stone-600 mb-10 text-lg">Post your specific requirements and let the talent find you. Our matching engine will notify the best candidates instantly.</p>
+                    <a href="post-job.html" class="kinetic-gradient text-white px-10 py-5 rounded-2xl font-black text-xl hover:scale-105 transition-all shadow-2xl inline-block">
+                        Post Your Requirement
+                    </a>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- 4. TALENT PROFILE MODAL -->
+    <div id="talent-modal" class="fixed inset-0 z-[100] hidden">
+        <div class="absolute inset-0 bg-stone-900/60 backdrop-blur-sm" onclick="closeModal()"></div>
+        <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-full max-w-2xl bg-white rounded-[2rem] shadow-2xl overflow-hidden animate-fade-up">
+            <div id="modal-content" class="p-10">
+                <!-- Modal content injected here -->
+            </div>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            SkillBridgeState.init();
+            renderHirePage();
+            
+            // Search and Filter Listeners
+            document.getElementById('talent-search').addEventListener('input', renderHirePage);
+            document.getElementById('filter-skill-type').addEventListener('change', renderHirePage);
+            document.getElementById('filter-availability').addEventListener('change', renderHirePage);
+        });
+
+        function renderHirePage() {
+            const searchQuery = document.getElementById('talent-search').value.toLowerCase();
+            const skillType = document.getElementById('filter-skill-type').value;
+            const availability = document.getElementById('filter-availability').value;
+
+            const allTalent = SkillBridgeState.getApprovedSkillCards();
+            const filteredTalent = allTalent.filter(card => {
+                const matchesSearch = card.title.toLowerCase().includes(searchQuery) || 
+                                     card.description.toLowerCase().includes(searchQuery) ||
+                                     card.talent.toLowerCase().includes(searchQuery);
+                const matchesSkill = !skillType || card.category === skillType;
+                const matchesAvailability = !availability || card.availability === availability;
+                return matchesSearch && matchesSkill && matchesAvailability;
+            });
+
+            const grid = document.getElementById('talent-grid');
+            const count = document.getElementById('talent-count');
+            count.textContent = `${filteredTalent.length} Results`;
+
+            if (filteredTalent.length === 0) {
+                grid.innerHTML = `
+                    <div class="col-span-full py-20 text-center">
+                        <span class="material-symbols-outlined text-6xl text-stone-300 mb-4">search_off</span>
+                        <p class="text-stone-500 text-lg">No talent found matching your criteria.</p>
+                        <button onclick="resetFilters()" class="mt-4 text-primary font-bold hover:underline">Clear all filters</button>
+                    </div>
+                `;
+            } else {
+                grid.innerHTML = filteredTalent.map((card, index) => `
+                    <div class="group bg-white rounded-2xl border border-stone-200/60 p-6 hover:shadow-2xl hover:-translate-y-2 transition-all duration-500 animate-fade-up" style="animation-delay: ${index * 0.1}s">
+                        <div class="flex justify-between items-start mb-6">
+                            <div class="w-16 h-16 rounded-2xl kinetic-gradient flex items-center justify-center text-white text-2xl font-black shadow-lg">
+                                ${card.talent.charAt(0)}
+                            </div>
+                            <span class="px-3 py-1 bg-stone-100 rounded-full text-[10px] font-bold uppercase tracking-widest text-stone-500">${card.availability}</span>
+                        </div>
+                        <h3 class="text-xl font-bold mb-1 group-hover:text-primary-container transition-colors">${card.talent}</h3>
+                        <p class="text-primary font-bold text-sm mb-4">${card.title}</p>
+                        <div class="flex items-center gap-2 text-stone-500 text-sm mb-6">
+                            <span class="material-symbols-outlined text-sm">location_on</span>
+                            ${card.location || 'Local Area'}
+                        </div>
+                        <div class="flex gap-3">
+                            <button onclick="openModal('${card.id}')" class="flex-1 bg-stone-100 hover:bg-stone-200 text-stone-700 py-3 rounded-xl font-bold transition-all">View Profile</button>
+                            <button onclick="handleHireNow('${card.id}')" class="flex-1 kinetic-gradient text-white py-3 rounded-xl font-bold shadow-lg hover:shadow-primary-container/20 transition-all">Hire Now</button>
+                        </div>
+                    </div>
+                `).join('');
+            }
+
+            renderQuickMatches(allTalent);
+            renderLocationClusters(allTalent);
+            renderFeedback();
+        }
+
+        function renderQuickMatches(allTalent) {
+            const quickMatchContainer = document.getElementById('quick-match-scroll');
+            // Show top 5 talent cards
+            const topTalent = allTalent.slice(0, 5);
+            
+            quickMatchContainer.innerHTML = topTalent.map(card => `
+                <div class="flex-shrink-0 w-80 bg-stone-50 rounded-2xl p-6 border border-stone-100 hover:border-primary-container/30 transition-all">
+                    <div class="flex items-center gap-4 mb-4">
+                        <div class="w-12 h-12 rounded-full kinetic-gradient flex items-center justify-center text-white font-bold">${card.talent.charAt(0)}</div>
+                        <div>
+                            <p class="font-bold leading-tight">${card.talent}</p>
+                            <p class="text-xs text-primary">${card.title}</p>
+                        </div>
+                    </div>
+                    <button onclick="handleHireNow('${card.id}')" class="w-full py-2 bg-white border border-stone-200 rounded-lg text-sm font-bold hover:bg-primary-container hover:text-white hover:border-primary-container transition-all">Hire Instantly</button>
+                </div>
+            `).join('');
+        }
+
+        function renderLocationClusters(allTalent) {
+            const clusterContainer = document.getElementById('location-clusters');
+            const locations = [...new Set(allTalent.map(t => t.location))].filter(Boolean).slice(0, 4);
+            
+            if (locations.length === 0) {
+                clusterContainer.innerHTML = '<p class="text-stone-500">More talent joining from new areas daily.</p>';
+                return;
+            }
+
+            clusterContainer.innerHTML = locations.map(loc => {
+                const count = allTalent.filter(t => t.location === loc).length;
+                return `
+                    <div class="bg-white/5 border border-white/10 p-4 rounded-xl hover:bg-white/10 transition-all cursor-pointer">
+                        <p class="text-xs font-bold text-primary-container uppercase tracking-widest">${loc}</p>
+                        <p class="text-2xl font-black">${count} Specialists</p>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function renderFeedback() {
+            const feedbackGrid = document.getElementById('feedback-grid');
+            const feedbacks = SkillBridgeState.feedback.slice(-3); // Get latest 3
+
+            if (feedbacks.length === 0) {
+                feedbackGrid.innerHTML = `
+                    <div class="col-span-full bg-stone-50 p-12 rounded-3xl text-center border border-dashed border-stone-300">
+                        <p class="text-stone-500 italic">No ratings yet. Be the first to hire and provide feedback!</p>
+                    </div>
+                `;
+                return;
+            }
+
+            feedbackGrid.innerHTML = feedbacks.map(fb => `
+                <div class="bg-white p-8 rounded-3xl shadow-sm border border-stone-100">
+                    <div class="flex text-primary-container mb-4">
+                        ${Array(fb.rating).fill('<span class="material-symbols-outlined">star</span>').join('')}
+                    </div>
+                    <p class="text-stone-600 italic mb-6">"${fb.comment}"</p>
+                    <div class="flex items-center gap-3">
+                        <div class="w-10 h-10 rounded-full bg-stone-200 flex items-center justify-center text-xs font-bold">${fb.from.charAt(0)}</div>
+                        <div>
+                            <p class="font-bold text-sm">${fb.from}</p>
+                            <p class="text-[10px] text-stone-400 uppercase tracking-widest">Verified Employer</p>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function openModal(cardId) {
+            const card = SkillBridgeState.skillCards.find(c => c.id === cardId);
+            if (!card) return;
+
+            const modal = document.getElementById('talent-modal');
+            const content = document.getElementById('modal-content');
+            
+            content.innerHTML = `
+                <div class="flex justify-between items-start mb-8">
+                    <div class="flex items-center gap-6">
+                        <div class="w-20 h-20 rounded-3xl kinetic-gradient flex items-center justify-center text-white text-3xl font-black">
+                            ${card.talent.charAt(0)}
+                        </div>
+                        <div>
+                            <h2 class="text-3xl font-black">${card.talent}</h2>
+                            <p class="text-primary font-bold">${card.title}</p>
+                        </div>
+                    </div>
+                    <button onclick="closeModal()" class="w-10 h-10 rounded-full hover:bg-stone-100 flex items-center justify-center transition-all">
+                        <span class="material-symbols-outlined">close</span>
+                    </button>
+                </div>
+                
+                <div class="grid grid-cols-2 gap-8 mb-10">
+                    <div>
+                        <p class="text-[10px] font-bold text-stone-400 uppercase tracking-widest mb-2">Experience & Description</p>
+                        <p class="text-stone-600 leading-relaxed">${card.description}</p>
+                    </div>
+                    <div class="space-y-6">
+                        <div>
+                            <p class="text-[10px] font-bold text-stone-400 uppercase tracking-widest mb-2">Availability</p>
+                            <span class="px-4 py-2 bg-primary/10 text-primary rounded-xl font-bold text-sm">${card.availability}</span>
+                        </div>
+                        <div>
+                            <p class="text-[10px] font-bold text-stone-400 uppercase tracking-widest mb-2">Location</p>
+                            <p class="font-bold flex items-center gap-2"><span class="material-symbols-outlined text-sm">location_on</span>${card.location || 'Local Area'}</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="p-6 bg-stone-50 rounded-2xl mb-10 border border-stone-100">
+                    <p class="text-[10px] font-bold text-stone-400 uppercase tracking-widest mb-4">Contact Preview</p>
+                    <div class="flex items-center justify-between">
+                        <p class="text-stone-400 font-mono tracking-tighter">alex.k***@email.com</p>
+                        <span class="text-xs text-primary font-bold">Connect to unlock</span>
+                    </div>
+                </div>
+
+                <button onclick="handleHireNow('${card.id}')" class="w-full kinetic-gradient text-white py-5 rounded-2xl font-black text-xl shadow-xl hover:scale-[1.02] transition-all">
+                    Connect Now
+                </button>
+            `;
+
+            modal.classList.remove('hidden');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeModal() {
+            document.getElementById('talent-modal').classList.add('hidden');
+            document.body.style.overflow = 'auto';
+        }
+
+        function handleHireNow(cardId) {
+            if (!SkillBridgeState.isLoggedIn()) {
+                SkillBridgeState.requireAuth('hire-talent.html');
+                return;
+            }
+
+            // Create a dummy job post if none exists to facilitate matching
+            let jobPostId = 'jp_default';
+            if (SkillBridgeState.jobPosts.length > 0) {
+                jobPostId = SkillBridgeState.jobPosts[0].id;
+            }
+
+            const match = SkillBridgeState.createMatch(cardId, jobPostId);
+            if (match) {
+                // Success Animation or Redirect
+                const btn = event.target;
+                const originalText = btn.innerHTML;
+                btn.innerHTML = '<span class="material-symbols-outlined animate-spin">sync</span>';
+                
+                setTimeout(() => {
+                    window.location.href = 'match.html';
+                }, 800);
+            }
+        }
+
+        function resetFilters() {
+            document.getElementById('talent-search').value = '';
+            document.getElementById('filter-skill-type').value = '';
+            document.getElementById('filter-availability').value = '';
+            renderHirePage();
+        }
+    </script>
+</body>
+</html>

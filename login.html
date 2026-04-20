@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>SkillBridge | Secure Access</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;family=Manrope:wght@400;500;600&amp;display=swap"
+        rel="stylesheet" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+        rel="stylesheet" />
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-primary-fixed-variant": "#512800",
+                        "on-error-container": "#520c00",
+                        "secondary-dim": "#4d4f58",
+                        "on-background": "#2d2f2f",
+                        "on-surface": "#2d2f2f",
+                        "secondary-container": "#e1e1ed",
+                        "primary-dim": "#7b4000",
+                        "surface-tint": "#8c4a00",
+                        "error": "#b02500",
+                        "surface-dim": "#d3d5d5",
+                        "surface-container-lowest": "#ffffff",
+                        "on-secondary": "#f2f2fd",
+                        "surface-variant": "#dbdddd",
+                        "on-tertiary-fixed": "#453600",
+                        "tertiary-fixed": "#ffd33a",
+                        "inverse-primary": "#fd8b00",
+                        "on-surface-variant": "#5a5c5c",
+                        "on-primary-fixed": "#180800",
+                        "outline": "#767777",
+                        "tertiary": "#6f5900",
+                        "on-primary": "#fff0e7",
+                        "surface-bright": "#f6f6f6",
+                        "error-container": "#f95630",
+                        "surface-container-highest": "#dbdddd",
+                        "tertiary-container": "#ffd33a",
+                        "on-tertiary-fixed-variant": "#675200",
+                        "tertiary-fixed-dim": "#efc52b",
+                        "on-secondary-fixed-variant": "#595b64",
+                        "surface-container": "#e7e8e8",
+                        "primary-container": "#fd8b00",
+                        "on-secondary-fixed": "#3d3f48",
+                        "background": "#f6f6f6",
+                        "tertiary-dim": "#614d00",
+                        "surface": "#f6f6f6",
+                        "inverse-on-surface": "#9c9d9d",
+                        "on-primary-container": "#442100",
+                        "primary-fixed-dim": "#ea8000",
+                        "on-error": "#ffefec",
+                        "primary-fixed": "#fd8b00",
+                        "surface-container-high": "#e1e3e3",
+                        "primary": "#8c4a00",
+                        "surface-container-low": "#f0f1f1",
+                        "on-secondary-container": "#50515a",
+                        "error-dim": "#b92902",
+                        "inverse-surface": "#0c0f0f",
+                        "on-tertiary": "#fff2d3",
+                        "secondary-fixed-dim": "#d3d3df",
+                        "outline-variant": "#acadad",
+                        "secondary": "#595b64",
+                        "on-tertiary-container": "#5c4900",
+                        "secondary-fixed": "#e1e1ed"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.5rem",
+                        "lg": "0.5rem",
+                        "xl": "1.5rem",
+                        "full": "9999px"
+                    },
+                    "fontFamily": {
+                        "headline": ["Plus Jakarta Sans"],
+                        "body": ["Manrope"],
+                        "label": ["Manrope"]
+                    }
+                },
+            },
+        }
+    </script>
+    <style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+
+        .kinetic-gradient {
+            background: linear-gradient(135deg, #8c4a00 0%, #fd8b00 100%);
+        }
+    </style>
+</head>
+
+<body class="bg-surface font-body text-on-surface antialiased selection:bg-primary-container/30">
+    <script src="state.js"></script>
+    <!-- Auth Shell Suppression: No Nav Bars for Transactional Focus -->
+    <main class="min-h-screen flex flex-col lg:flex-row overflow-hidden">
+        <!-- Left Column: Editorial Branding Section -->
+        <section
+            class="hidden lg:flex lg:w-5/12 xl:w-4/12 bg-inverse-surface p-12 flex-col justify-between relative overflow-hidden">
+            <div class="z-10">
+                <a href="index.html" class="flex items-center gap-2 mb-12">
+                    <div class="w-10 h-10 kinetic-gradient rounded-lg flex items-center justify-center">
+                        <span class="material-symbols-outlined text-white"
+                            style="font-variation-settings: 'FILL' 1;">link</span>
+                    </div>
+                    <span
+                        class="text-2xl font-headline font-black tracking-tighter text-surface-container-lowest">SkillBridge</span>
+                </a>
+                <h1
+                    class="text-5xl xl:text-6xl font-headline font-extrabold text-surface-container-lowest tracking-tight leading-[1.1] mb-8">
+                    Bridging the gap between <span class="text-primary-container">potential</span> and <span
+                        class="text-primary-container">purpose</span>.
+                </h1>
+                <p class="text-on-surface-variant text-lg max-w-sm">
+                    Access Africa's most secure ecosystem for talent development, employment, and social impact.
+                </p>
+            </div>
+            <div class="z-10 mt-auto">
+                <div class="flex -space-x-3 mb-4">
+                    <img class="w-12 h-12 rounded-full border-2 border-inverse-surface object-cover"
+                        data-alt="portait of a confident young African woman in professional attire looking directly at the camera with soft natural lighting"
+                        src="https://lh3.googleusercontent.com/aida-public/AB6AXuAD2nXypOvv98CGblka8guN9va06xqQ2ZnDPCekBgZY-lXcIx--d-GT5UESMYtUl1iwr9C6po8fAP_ZJ8q2WmMkygW9uMEllwglPqdYUQaGIqwh0eUn0qI19UP2-mOz5jLKjt-z8TE_TgyS5SAU2TNjtTHSre-E3MZ1kbtqIzRuWqnXkT1pBVG_ekJbAPdRo0gplY-fW-66itdG26Be7uHZKBc7H4kYiQAfOd4B0ygT9416gr8ENIEJbATwKuG-KfqFVNpuUhe0rTw" />
+                    <img class="w-12 h-12 rounded-full border-2 border-inverse-surface object-cover"
+                        data-alt="professional headshot of a smiling young man in a clean environment high key studio lighting"
+                        src="https://lh3.googleusercontent.com/aida-public/AB6AXuBqDRxeR7I0RajtLlh6ZvvQFVk9ad_fEnONbLoAhNNps-rP42_uu6pyPJdOBCqMJXKlGBH0K6BSDVtNk1evq-ZswCAVUgzxEzsSsR4OLnqORLj20BiIEGFE63LDLVUthVjTNhOoCR0kruSfSCgUT0ox41-VJHtD_fswXcyB8o0K9v3fU18B_GZh542IJ7DbCWYLk4LQTDLvX_AFPr05gphVmGYaf2Bhgu17R2Bl1RKxGSVT8Po8_7JOEnenemaufcPtCTmNQhoaHk8" />
+                    <img class="w-12 h-12 rounded-full border-2 border-inverse-surface object-cover"
+                        data-alt="cheerful young professional with stylish glasses in a modern office space soft afternoon light"
+                        src="https://lh3.googleusercontent.com/aida-public/AB6AXuCNvLcMtZ8Zb6pXY1DESUSSypyUQVvZNIHRgJo_Czc1cGWoDKF3PCnrRRbPdhG7rPbjFkEY4UbakMZ7wgvB_6pbivooCndl3gofg26CTUltV1TVd-3wVLARQ_81LCzh-gVTf5Cq0-lFFV17wYPvE9nXHtT5kgnVH3meSrCjGBQKhZDrwZZZhEC2U_1FFuylELtUBXHm-MYIYylO0MmHc-e6WhgjhgqqD9BPUa2eeh4qEWc1ZFrl95RByaut30JzIxof5cXYqdD8VQs" />
+                    <div
+                        class="w-12 h-12 rounded-full border-2 border-inverse-surface bg-surface-container-highest flex items-center justify-center text-xs font-bold text-inverse-surface">
+                        +12k</div>
+                </div>
+                <p class="text-surface-container text-sm font-medium">Join over 12,000 professionals already on the
+                    platform.</p>
+            </div>
+            <!-- Background Kinetic Element -->
+            <div class="absolute -bottom-20 -right-20 w-96 h-96 rounded-full kinetic-gradient opacity-20 blur-[100px]">
+            </div>
+            <div class="absolute top-1/4 -left-10 w-48 h-48 rounded-full bg-primary opacity-10 blur-[80px]"></div>
+        </section>
+        <!-- Right Column: Interactive Form Canvas -->
+        <section class="flex-1 bg-surface flex items-center justify-center p-6 sm:p-12 lg:p-24 overflow-y-auto">
+            <div class="w-full max-w-md space-y-10">
+                <!-- Logo for Mobile Only -->
+                <div class="lg:hidden flex justify-center mb-8">
+                    <a href="index.html" class="flex items-center gap-2">
+                        <div class="w-8 h-8 kinetic-gradient rounded-lg flex items-center justify-center">
+                            <span class="material-symbols-outlined text-white text-sm"
+                                style="font-variation-settings: 'FILL' 1;">link</span>
+                        </div>
+                        <span
+                            class="text-xl font-headline font-black tracking-tighter text-inverse-surface">SkillBridge</span>
+                    </a>
+                </div>
+                <!-- Header -->
+                <div class="text-center lg:text-left">
+                    <h2 class="text-3xl font-headline font-extrabold text-inverse-surface tracking-tight">Secure
+                        Authentication</h2>
+                    <p class="text-on-surface-variant mt-2">Choose your pathway to get started.</p>
+                </div>
+                <!-- Step 1: Role Selection (Bento Style Cards) -->
+                <div class="grid grid-cols-1 gap-4">
+                    <p class="text-xs font-label uppercase tracking-widest text-on-surface-variant/60 font-bold">Select
+                        Your Role</p>
+                    <div onclick="selectRole('Youth')" id="role-youth"
+                        class="group relative flex items-center gap-4 p-4 bg-surface-container-lowest border-2 border-outline-variant/15 rounded-xl cursor-pointer hover:shadow-2xl hover:shadow-primary-container/10 transition-all duration-300">
+                        <div
+                            class="w-12 h-12 flex items-center justify-center bg-primary-container/10 text-primary-container rounded-lg group-hover:bg-primary-container group-hover:text-white transition-colors duration-300">
+                            <span class="material-symbols-outlined" data-icon="person">person</span>
+                        </div>
+                        <div class="flex-1">
+                            <h3 class="font-bold text-inverse-surface">Youth</h3>
+                            <p class="text-sm text-on-surface-variant">Looking for jobs &amp; learning</p>
+                        </div>
+                        <div id="check-youth"
+                            class="w-6 h-6 rounded-full border-2 border-outline-variant flex items-center justify-center transition-all">
+                        </div>
+                    </div>
+                    <div onclick="selectRole('Employer')" id="role-employer"
+                        class="group relative flex items-center gap-4 p-4 bg-surface-container-lowest border-2 border-outline-variant/15 rounded-xl cursor-pointer hover:shadow-2xl hover:shadow-primary-container/10 transition-all duration-300">
+                        <div
+                            class="w-12 h-12 flex items-center justify-center bg-secondary-container/50 text-secondary-dim rounded-lg group-hover:bg-inverse-surface group-hover:text-white transition-colors duration-300">
+                            <span class="material-symbols-outlined" data-icon="business_center">business_center</span>
+                        </div>
+                        <div class="flex-1">
+                            <h3 class="font-bold text-inverse-surface">Employer</h3>
+                            <p class="text-sm text-on-surface-variant">Hiring talent &amp; projects</p>
+                        </div>
+                        <div id="check-employer"
+                            class="w-6 h-6 rounded-full border-2 border-outline-variant flex items-center justify-center transition-all">
+                        </div>
+                    </div>
+                    <div onclick="selectRole('Volunteer')" id="role-volunteer"
+                        class="group relative flex items-center gap-4 p-4 bg-surface-container-lowest border-2 border-outline-variant/15 rounded-xl cursor-pointer hover:shadow-2xl hover:shadow-primary-container/10 transition-all duration-300">
+                        <div
+                            class="w-12 h-12 flex items-center justify-center bg-tertiary-container/20 text-tertiary rounded-lg group-hover:bg-tertiary group-hover:text-white transition-colors duration-300">
+                            <span class="material-symbols-outlined"
+                                data-icon="volunteer_activism">volunteer_activism</span>
+                        </div>
+                        <div class="flex-1">
+                            <h3 class="font-bold text-inverse-surface">Volunteer</h3>
+                            <p class="text-sm text-on-surface-variant">Mentoring &amp; supporting</p>
+                        </div>
+                        <div id="check-volunteer"
+                            class="w-6 h-6 rounded-full border-2 border-outline-variant flex items-center justify-center transition-all">
+                        </div>
+                    </div>
+                </div>
+                <!-- Step 2: Input Logic -->
+                <form onsubmit="handleAuth(event)" class="space-y-6">
+                    <input type="hidden" id="selected-role" value="Youth" />
+                    <div class="space-y-4">
+                        <div id="name-field" class="hidden">
+                            <label class="text-sm font-label font-bold text-inverse-surface mb-2 block">Full
+                                Name</label>
+                            <div class="relative">
+                                <div
+                                    class="absolute inset-y-0 left-4 flex items-center pointer-events-none text-on-surface-variant">
+                                    <span class="material-symbols-outlined text-[20px]">person</span>
+                                </div>
+                                <input id="auth-name"
+                                    class="w-full pl-12 pr-4 py-4 bg-surface-container-low border-0 border-b-2 border-transparent focus:ring-0 focus:bg-surface-container-lowest focus:border-primary-container rounded-lg transition-all duration-300 placeholder:text-on-surface-variant/40 font-medium"
+                                    placeholder="John Doe" type="text" />
+                            </div>
+                        </div>
+                        <div>
+                            <label class="text-sm font-label font-bold text-inverse-surface mb-2 block">Email
+                                Address</label>
+                            <div class="relative">
+                                <div
+                                    class="absolute inset-y-0 left-4 flex items-center pointer-events-none text-on-surface-variant">
+                                    <span class="material-symbols-outlined text-[20px]">mail</span>
+                                </div>
+                                <input id="auth-email"
+                                    class="w-full pl-12 pr-4 py-4 bg-surface-container-low border-0 border-b-2 border-transparent focus:ring-0 focus:bg-surface-container-lowest focus:border-primary-container rounded-lg transition-all duration-300 placeholder:text-on-surface-variant/40 font-medium"
+                                    placeholder="email@example.com" type="email" required />
+                            </div>
+                        </div>
+                        <div>
+                            <label class="text-sm font-label font-bold text-inverse-surface mb-2 block">Password</label>
+                            <div class="relative">
+                                <div
+                                    class="absolute inset-y-0 left-4 flex items-center pointer-events-none text-on-surface-variant">
+                                    <span class="material-symbols-outlined text-[20px]">lock</span>
+                                </div>
+                                <input id="auth-password"
+                                    class="w-full pl-12 pr-4 py-4 bg-surface-container-low border-0 border-b-2 border-transparent focus:ring-0 focus:bg-surface-container-lowest focus:border-primary-container rounded-lg transition-all duration-300 placeholder:text-on-surface-variant/40 font-medium"
+                                    placeholder="••••••••" type="password" required />
+                            </div>
+                        </div>
+                    </div>
+
+                    <button type="submit" id="auth-submit-btn"
+                        class="w-full kinetic-gradient text-white py-4 rounded-xl font-headline font-black text-lg tracking-tight hover:scale-[1.02] active:scale-95 transition-all shadow-xl shadow-primary-container/20 flex items-center justify-center gap-3">
+                        <span>Sign In</span>
+                        <span class="material-symbols-outlined">arrow_forward</span>
+                    </button>
+
+                    <div class="text-center">
+                        <button type="button" onclick="toggleAuthMode()" id="auth-mode-toggle"
+                            class="text-sm font-bold text-primary-container hover:underline transition-all">
+                            Don't have an account? Sign Up
+                        </button>
+                    </div>
+                </form>
+                <!-- Footer Links -->
+                <div class="flex justify-center gap-6 pt-10">
+                    <a class="text-xs font-label text-on-surface-variant hover:text-primary transition-colors"
+                        href="#">Privacy Policy</a>
+                    <a class="text-xs font-label text-on-surface-variant hover:text-primary transition-colors"
+                        href="#">Terms of Service</a>
+                    <a class="text-xs font-label text-on-surface-variant hover:text-primary transition-colors"
+                        href="#">Security</a>
+                </div>
+            </div>
+        </section>
+    </main>
+    <!-- Social Proof Hover Card (Asymmetric Layout Element) -->
+    <div
+        class="hidden xl:block fixed bottom-12 right-12 bg-surface-container-lowest/80 backdrop-blur-xl p-4 rounded-xl border border-outline-variant/10 shadow-2xl max-w-xs transition-all hover:translate-y-[-8px]">
+        <div class="flex items-center gap-4">
+            <div class="w-10 h-10 kinetic-gradient flex items-center justify-center">
+                <span class="material-symbols-outlined text-white" data-icon="shield">shield</span>
+            </div>
+            <div>
+                <p class="text-xs font-bold text-inverse-surface">ISO 27001 Certified</p>
+                <p class="text-[10px] text-on-surface-variant uppercase tracking-widest">Bank-level encryption standards
+                </p>
+            </div>
+        </div>
+    </div>
+</body>
+<script>
+    let isLogin = true;
+    let selectedRole = 'Youth';
+
+    function selectRole(role) {
+        selectedRole = role;
+        document.getElementById('selected-role').value = role;
+
+        // UI Feedback
+        ['youth', 'employer', 'volunteer'].forEach(r => {
+            const card = document.getElementById(`role-${r}`);
+            const check = document.getElementById(`check-${r}`);
+            if (r === role.toLowerCase()) {
+                card.classList.add('border-primary-container', 'bg-primary-container/5');
+                check.innerHTML = '<span class="material-symbols-outlined text-primary-container text-sm">check</span>';
+                check.classList.add('border-primary-container', 'bg-white');
+            } else {
+                card.classList.remove('border-primary-container', 'bg-primary-container/5');
+                check.innerHTML = '';
+                check.classList.remove('border-primary-container', 'bg-white');
+            }
+        });
+    }
+
+    function toggleAuthMode() {
+        isLogin = !isLogin;
+        const nameField = document.getElementById('name-field');
+        const submitBtn = document.getElementById('auth-submit-btn').querySelector('span');
+        const toggleBtn = document.getElementById('auth-mode-toggle');
+
+        if (isLogin) {
+            nameField.classList.add('hidden');
+            submitBtn.innerText = 'Sign In';
+            toggleBtn.innerText = "Don't have an account? Sign Up";
+        } else {
+            nameField.classList.remove('hidden');
+            submitBtn.innerText = 'Create Account';
+            toggleBtn.innerText = "Already have an account? Sign In";
+        }
+    }
+
+    async function handleAuth(event) {
+        event.preventDefault();
+        const email = document.getElementById('auth-email').value;
+        const password = document.getElementById('auth-password').value;
+        const role = selectedRole;
+        const name = document.getElementById('auth-name').value;
+
+        const btn = document.getElementById('auth-submit-btn');
+        const originalHtml = btn.innerHTML;
+        btn.disabled = true;
+        btn.innerHTML = '<span class="material-symbols-outlined animate-spin">sync</span>';
+
+        try {
+            let result;
+            if (isLogin) {
+                result = await SkillBridgeState.login(email, password);
+            } else {
+                const response = await fetch(`${SkillBridgeState.API_URL}/auth/register`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ name, email, password, role })
+                });
+                const data = await response.json();
+                if (data.success) {
+                    result = await SkillBridgeState.login(email, password);
+                } else {
+                    result = { success: false, message: data.message };
+                }
+            }
+
+            if (result.success) {
+                window.location.href = 'dashboard.html';
+            } else {
+                alert(result.message || 'Authentication failed');
+                btn.disabled = false;
+                btn.innerHTML = originalHtml;
+            }
+        } catch (error) {
+            alert('Connection error. Is the server running?');
+            btn.disabled = false;
+            btn.innerHTML = originalHtml;
+        }
+    }
+
+    document.addEventListener('DOMContentLoaded', function () {
+        if (typeof SkillBridgeState !== 'undefined') {
+            SkillBridgeState.init();
+            if (SkillBridgeState.isLoggedIn()) {
+                window.location.href = 'dashboard.html';
+            }
+        }
+        selectRole('Youth');
+    });
+</script>
+
+</html>

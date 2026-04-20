@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;family=Manrope:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "on-primary-fixed-variant": "#512800",
+                    "on-error-container": "#520c00",
+                    "secondary-dim": "#4d4f58",
+                    "on-background": "#2d2f2f",
+                    "on-surface": "#2d2f2f",
+                    "secondary-container": "#e1e1ed",
+                    "primary-dim": "#7b4000",
+                    "surface-tint": "#8c4a00",
+                    "error": "#b02500",
+                    "surface-dim": "#d3d5d5",
+                    "surface-container-lowest": "#ffffff",
+                    "on-secondary": "#f2f2fd",
+                    "surface-variant": "#dbdddd",
+                    "on-tertiary-fixed": "#453600",
+                    "tertiary-fixed": "#ffd33a",
+                    "inverse-primary": "#fd8b00",
+                    "on-surface-variant": "#5a5c5c",
+                    "on-primary-fixed": "#180800",
+                    "outline": "#767777",
+                    "tertiary": "#6f5900",
+                    "on-primary": "#fff0e7",
+                    "surface-bright": "#f6f6f6",
+                    "error-container": "#f95630",
+                    "surface-container-highest": "#dbdddd",
+                    "tertiary-container": "#ffd33a",
+                    "on-tertiary-fixed-variant": "#675200",
+                    "tertiary-fixed-dim": "#efc52b",
+                    "on-secondary-fixed-variant": "#595b64",
+                    "surface-container": "#e7e8e8",
+                    "primary-container": "#fd8b00",
+                    "on-secondary-fixed": "#3d3f48",
+                    "background": "#f6f6f6",
+                    "tertiary-dim": "#614d00",
+                    "surface": "#f6f6f6",
+                    "inverse-on-surface": "#9c9d9d",
+                    "on-primary-container": "#442100",
+                    "primary-fixed-dim": "#ea8000",
+                    "on-error": "#ffefec",
+                    "primary-fixed": "#fd8b00",
+                    "surface-container-high": "#e1e3e3",
+                    "primary": "#8c4a00",
+                    "surface-container-low": "#f0f1f1",
+                    "on-secondary-container": "#50515a",
+                    "error-dim": "#b92902",
+                    "inverse-surface": "#0c0f0f",
+                    "on-tertiary": "#fff2d3",
+                    "secondary-fixed-dim": "#d3d3df",
+                    "outline-variant": "#acadad",
+                    "secondary": "#595b64",
+                    "on-tertiary-container": "#5c4900",
+                    "secondary-fixed": "#e1e1ed"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.5rem",
+                    "lg": "0.5rem",
+                    "xl": "1.5rem",
+                    "full": "9999px"
+            },
+            "fontFamily": {
+                    "headline": ["Plus Jakarta Sans"],
+                    "body": ["Manrope"],
+                    "label": ["Manrope"]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .kinetic-gradient {
+            background: linear-gradient(135deg, #8c4a00 0%, #fd8b00 100%);
+        }
+    </style>
+</head>
+<body class="bg-surface font-body text-on-surface">
+<!-- TopNavBar -->
+<header class="bg-stone-50/80 dark:bg-[#0c0f0f]/80 backdrop-blur-xl docked full-width top-0 z-50 sticky shadow-[0_24px_48px_-12px_rgba(253,139,0,0.06)]">
+<div class="flex justify-between items-center px-8 py-4 max-w-[1440px] mx-auto w-full">
+<div class="flex items-center gap-8">
+<span class="text-2xl font-black italic text-[#0c0f0f] dark:text-stone-50 font-headline">SkillBridge</span>
+<nav class="hidden md:flex gap-6">
+<a class="font-headline font-bold tracking-tight text-[#fd8b00] border-b-2 border-[#fd8b00] pb-1" href="#">Find Jobs</a>
+<a class="font-headline font-bold tracking-tight text-stone-600 dark:text-stone-400 hover:text-[#fd8b00] transition-colors" href="#">Hire Talent</a>
+<a class="font-headline font-bold tracking-tight text-stone-600 dark:text-stone-400 hover:text-[#fd8b00] transition-colors" href="#">Dashboard</a>
+<a class="font-headline font-bold tracking-tight text-stone-600 dark:text-stone-400 hover:text-[#fd8b00] transition-colors" href="#">Impact</a>
+</nav>
+</div>
+<div class="flex items-center gap-4">
+<button class="bg-primary-container text-on-primary-container px-6 py-2.5 rounded-lg font-bold hover:scale-105 transition-all duration-300 active:scale-95">Post a Job</button>
+<img alt="User profile" class="w-10 h-10 rounded-full border-2 border-primary-container" data-alt="Close-up portrait of a professional man with a friendly smile in a bright, modern office setting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAiUfzcKYdNZwnRjNHDTU2bqvFqKAdFPaopOOvMLT5j8iOvscxPcw2hqJxBy8rFh_8gc8ah6iJh13ERNsuKWlzoqXhdQnzGZ0mjlXbm8yo0PIX37-WrugzEVJpvIrMdLEo6QxFPXsCBGfCzavJM-ojM0HxK1OdbYgOotBHJ94ftQAsdFhRItBBe5GX0wkbKz0SVD1EKdJIt_BWvxum_z4tk2iWMAPMbrjJHxveyQQTSYWhRyRRgx3axJst51Kv9U8n19g71iDTiknE"/>
+</div>
+</div>
+<div class="bg-stone-100 dark:bg-stone-900 h-[1px] w-full opacity-10"></div>
+</header>
+<main class="max-w-[1440px] mx-auto flex min-h-screen">
+<!-- SideNavBar -->
+<aside class="hidden lg:flex flex-col h-screen w-72 border-r border-stone-200/10 bg-stone-50 dark:bg-[#0c0f0f] p-6 gap-2 sticky top-[73px]">
+<div class="mb-8 px-4">
+<h2 class="text-lg font-bold text-stone-900 dark:text-stone-100 font-headline">Employer Hub</h2>
+<p class="text-xs text-stone-500">Active: 12 Local Leads</p>
+</div>
+<nav class="flex flex-col gap-1">
+<a class="bg-stone-200/50 dark:bg-stone-800/50 text-[#fd8b00] rounded-lg px-4 py-3 flex items-center gap-3 font-medium text-sm hover:translate-x-1 duration-200 transition-all" href="#">
+<span class="material-symbols-outlined">dashboard</span> Overview
+                </a>
+<a class="text-stone-500 dark:text-stone-400 px-4 py-3 flex items-center gap-3 font-medium text-sm hover:bg-stone-100 dark:hover:bg-stone-800/30 hover:translate-x-1 duration-200 transition-all" href="#">
+<span class="material-symbols-outlined">work</span> My Jobs
+                </a>
+<a class="text-stone-500 dark:text-stone-400 px-4 py-3 flex items-center gap-3 font-medium text-sm hover:bg-stone-100 dark:hover:bg-stone-800/30 hover:translate-x-1 duration-200 transition-all" href="#">
+<span class="material-symbols-outlined">chat_bubble</span> Messages
+                </a>
+<a class="text-stone-500 dark:text-stone-400 px-4 py-3 flex items-center gap-3 font-medium text-sm hover:bg-stone-100 dark:hover:bg-stone-800/30 hover:translate-x-1 duration-200 transition-all" href="#">
+<span class="material-symbols-outlined">verified</span> Assessments
+                </a>
+<a class="text-stone-500 dark:text-stone-400 px-4 py-3 flex items-center gap-3 font-medium text-sm hover:bg-stone-100 dark:hover:bg-stone-800/30 hover:translate-x-1 duration-200 transition-all" href="#">
+<span class="material-symbols-outlined">settings</span> Settings
+                </a>
+</nav>
+<div class="mt-auto p-4 bg-primary/5 rounded-xl border border-primary/10">
+<p class="text-xs font-bold text-primary mb-2">PRO PLAN</p>
+<p class="text-sm text-stone-600 mb-4 font-medium leading-tight">Unlock AI talent matching and direct sourcing.</p>
+<button class="w-full py-2 bg-primary-container text-on-primary-container rounded-lg text-xs font-bold hover:scale-[1.02] transition-transform">Upgrade to Pro</button>
+</div>
+</aside>
+<!-- Main Content Area -->
+<section class="flex-1 px-8 py-12">
+<!-- Hero Header -->
+<div class="mb-16">
+<h1 class="text-6xl font-black font-headline text-inverse-surface tracking-tighter mb-4">
+                    Community <span class="text-primary-container">Board</span>
+</h1>
+<p class="text-xl text-on-surface-variant max-w-2xl font-medium">
+                    The heartbeat of SkillBridge. Discover new talent, explore open roles, and elevate your craft through collaborative sessions.
+                </p>
+</div>
+<!-- Sticky Filters & Sort -->
+<div class="sticky top-[73px] z-40 bg-surface/90 backdrop-blur-md py-6 flex flex-wrap items-center justify-between gap-4 border-b border-outline-variant/10 mb-12">
+<div class="flex gap-2">
+<button class="px-6 py-2.5 rounded-full bg-inverse-surface text-surface-bright font-bold text-sm">All</button>
+<button class="px-6 py-2.5 rounded-full bg-surface-container-high text-on-surface font-semibold text-sm hover:bg-primary-container/10 transition-colors">Skills</button>
+<button class="px-6 py-2.5 rounded-full bg-surface-container-high text-on-surface font-semibold text-sm hover:bg-primary-container/10 transition-colors">Jobs</button>
+<button class="px-6 py-2.5 rounded-full bg-surface-container-high text-on-surface font-semibold text-sm hover:bg-primary-container/10 transition-colors">Learning</button>
+</div>
+<div class="flex items-center gap-3 bg-surface-container-low px-4 py-2 rounded-xl border border-outline-variant/15">
+<span class="material-symbols-outlined text-stone-400">location_on</span>
+<select class="bg-transparent border-none focus:ring-0 text-sm font-bold text-on-surface pr-8">
+<option>San Francisco, CA</option>
+<option>Remote (Worldwide)</option>
+<option>New York City, NY</option>
+<option>London, UK</option>
+</select>
+</div>
+</div>
+<!-- Kinetic Bento Grid -->
+<div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-8">
+<!-- Skill Card -->
+<div class="xl:col-span-1 bg-surface-container-lowest rounded-xl p-8 border border-outline-variant/10 hover:shadow-2xl transition-all duration-500 relative overflow-hidden group">
+<div class="flex justify-between items-start mb-6">
+<span class="px-3 py-1 rounded-full bg-blue-100 text-blue-700 text-[10px] font-black uppercase tracking-widest">Skill Card</span>
+<span class="material-symbols-outlined text-stone-300 group-hover:text-primary-container transition-colors">bookmark</span>
+</div>
+<div class="flex items-center gap-4 mb-6">
+<img class="w-16 h-16 rounded-xl object-cover" data-alt="Close-up portrait of a creative professional woman with curly hair and stylish glasses in a soft-lit studio" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAP405k8_MhCYF3nK5SN9dGBTRvttbAGIDW0ZwI5tpuGE-cXhPCVoT2NAaLcK0GAY6qeSYm_kTxgf3q_DbSPhFcLtDRmp_1xtwnAnCvgXfmUtupQuv1QzE85qJ3Efk2_ggNDHIGL4l2MCtz3QMofx-BItj4J7IIryxTphXF0IyIDPHIA6cvWnjLvB5S9GOZQkkPlJg08nqGKTVUeHHZ8Lgzzubfa08q00dPwbCd9_GBI-ImnMO2rBEaLnqlT4r0ITkiWz4EOj_LUbg"/>
+<div>
+<h3 class="text-xl font-bold font-headline text-inverse-surface">Elena Rodriguez</h3>
+<p class="text-sm text-on-surface-variant">Senior Product Designer</p>
+</div>
+</div>
+<p class="text-on-surface font-medium leading-relaxed mb-8">
+                        Expert in Design Systems and Editorial Layouts. Looking to collaborate on social impact projects in the Bay Area.
+                    </p>
+<div class="flex flex-wrap gap-2 mb-8">
+<span class="px-3 py-1 bg-surface-container text-xs font-bold rounded-lg">Figma</span>
+<span class="px-3 py-1 bg-surface-container text-xs font-bold rounded-lg">React UI</span>
+<span class="px-3 py-1 bg-surface-container text-xs font-bold rounded-lg">+4 more</span>
+</div>
+<button class="w-full py-4 rounded-xl border-2 border-primary text-primary font-black hover:bg-primary hover:text-white transition-all active:scale-95">View Profile</button>
+</div>
+<!-- Job Post Card (Highlight) -->
+<div class="xl:col-span-2 bg-inverse-surface rounded-xl p-8 text-surface-bright relative overflow-hidden group">
+<div class="absolute top-0 right-0 p-8">
+<span class="px-4 py-2 rounded-full kinetic-gradient text-on-primary-container text-[11px] font-black uppercase tracking-widest shadow-lg">New Job</span>
+</div>
+<div class="relative z-10 flex flex-col h-full">
+<div class="flex items-center gap-4 mb-8">
+<div class="w-14 h-14 bg-white/10 rounded-xl flex items-center justify-center backdrop-blur-md">
+<span class="material-symbols-outlined text-3xl text-primary-container" style="font-variation-settings: 'FILL' 1;">bolt</span>
+</div>
+<div>
+<h3 class="text-2xl font-black font-headline tracking-tight">Lead Kinetic Developer</h3>
+<p class="text-stone-400 font-medium">Kinetic Studio • Full-time • $140k - $180k</p>
+</div>
+</div>
+<p class="text-stone-300 text-lg leading-relaxed mb-12 max-w-xl">
+                            We are seeking a developer who understands the intersection of motion and utility. Build the next generation of editorial experiences for our global client list.
+                        </p>
+<div class="mt-auto flex items-center justify-between">
+<div class="flex -space-x-3">
+<img class="w-10 h-10 rounded-full border-2 border-inverse-surface" data-alt="Profile of a diverse tech professional" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCZs93m2dOoz5wtaD4rglML57RR7iXLT4rAg8xG5ikczF-qnlHMuLJci59lnQptRtGyFpWKu5vhi-tLok6d6AvOXuZKDlWmGztor4YiCrmVRLsRAGfADlcpj7yrrLSFcQ-X7Yf7hsj4xW9ozJTwD1kfWj1qEAsI9F--hxxEnavxbmruHsujuocGdzmKft0kvM-GF83JosK1NL7HlMjWGHRmLtbXaAcrscAgiGM2_J2k3ncoXqw6p4vrA231LVdpoV3hrLLgbVhrVAI"/>
+<img class="w-10 h-10 rounded-full border-2 border-inverse-surface" data-alt="Profile of a senior engineer" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCp0DxSLcWPolPSAP_gawoXNK8GgEBN69Q2gQsLBVtx6Yb6ibYtivLINdUr-HtQTz9tmBGEYq22hfcsqSTOVLXT5ZSt2K3vkCOD4_fzJrKgA4e-RT5GwQGJEOGbZ8uOINA7hnUEzeqP9mIN6dKJNHTAqr8IGQpqblt-7jgqYRoZAyztKBmAGMyEJ8LPgNTxLNjw3ZhrlalUVgDvz2XJpV__R_DWhe_A79d0eut_SWa72KjGaEzVaMLKLsIXR5PF2MHNNRUPtNqwYIg"/>
+<div class="w-10 h-10 rounded-full bg-stone-800 border-2 border-inverse-surface flex items-center justify-center text-[10px] font-bold">+12 Applied</div>
+</div>
+<button class="bg-primary-container text-on-primary-container px-10 py-4 rounded-xl font-black hover:scale-105 transition-all duration-300 active:scale-95">Apply Now</button>
+</div>
+</div>
+</div>
+<!-- Learning Session Card -->
+<div class="xl:col-span-1 bg-tertiary-fixed rounded-xl p-8 border border-tertiary/20 flex flex-col group">
+<div class="flex justify-between mb-8">
+<span class="px-3 py-1 rounded-full bg-on-tertiary-fixed/10 text-on-tertiary-fixed text-[10px] font-black uppercase tracking-widest">Live Session</span>
+<div class="flex items-center gap-1 text-on-tertiary-fixed font-bold text-sm">
+<span class="material-symbols-outlined text-sm">schedule</span> 2h left
+                        </div>
+</div>
+<h3 class="text-2xl font-black font-headline text-on-tertiary-fixed mb-4 leading-tight">Mastering Tonal Layering in UI Design</h3>
+<p class="text-on-tertiary-fixed-variant font-medium mb-8">
+                        Join our weekly deep-dive into advanced CSS techniques and spatial hierarchy. Limited to 20 spots.
+                    </p>
+<div class="flex items-center gap-3 mb-8">
+<img class="w-10 h-10 rounded-full object-cover grayscale" data-alt="Headshot of a modern design mentor in a minimalist white studio" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBh5ESEHy9SrNYruGOrqduPfrYj9HAHoZo7Jhj6-n1PW-6xUJUDkuKvAZ8ZG42hACHde4TRYdjoiXFtWqq68bI8PRs2bwKKMkcryaRJJGTJ7PiKrUXpM9KrwM5KOMsonedGgTlANaDVPQVCDbGFLgVIwxvK1GsxHo8zsjReXoo-EdXdK5J3qauLaO2W5yMfDckCUPLtfu1q2IP4rJZvpnhppg8JwQoLU06Zlwwk4RBZD3NZDvIYTjXjOGSMwbc5djiYnDpiuFHtIZY"/>
+<span class="text-sm font-bold text-on-tertiary-fixed">Hosted by Sarah Chen</span>
+</div>
+<button class="mt-auto w-full py-4 bg-on-tertiary-fixed text-tertiary-fixed rounded-xl font-black hover:opacity-90 transition-all">Join Session</button>
+</div>
+<!-- Skill Card (Alternative) -->
+<div class="xl:col-span-1 bg-surface-container-low rounded-xl p-8 border border-outline-variant/10 hover:border-primary-container/30 transition-all">
+<div class="mb-6">
+<span class="px-3 py-1 rounded-full bg-purple-100 text-purple-700 text-[10px] font-black uppercase tracking-widest">Skill Card</span>
+</div>
+<div class="flex items-center gap-4 mb-6">
+<img class="w-16 h-16 rounded-xl object-cover" data-alt="Portrait of a male developer with short beard and black t-shirt against a grey background" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBtDoKSrvk9ATUVWkld5Ljk6FMuLP5DpZ2aTS-JFsjJKrVFQ-Vd5FyOuo-TBx_aomjxCafPqW4uKKZviJCzQe1ugDhtDHGy3G-zToZPy6vOTP1sWE2xnIlkHc_IxYia6WRJzHuCaNMrYonS5VrImdWgv2bRvVNHuVsIzp1saqBZuQZ3wnb94Q_vBRDjXBzTdmFXmEl2b4w2tNiafpTK4M-1_gOfGXatdQ89c_VPy7YC2XLodYwpETY_Ig-KtD9Vz6EbWkWAR8Io95c"/>
+<div>
+<h3 class="text-xl font-bold font-headline text-inverse-surface">Marcus Thorne</h3>
+<p class="text-sm text-on-surface-variant">Full-stack Engineer</p>
+</div>
+</div>
+<p class="text-on-surface font-medium leading-relaxed mb-8 italic">
+                        "Available for short-term React and Node.js sprints. I specialize in scaling high-traffic editorial sites."
+                    </p>
+<div class="flex flex-wrap gap-2 mb-8">
+<span class="px-3 py-1 bg-white/60 text-xs font-bold rounded-lg">Node.js</span>
+<span class="px-3 py-1 bg-white/60 text-xs font-bold rounded-lg">Next.js</span>
+<span class="px-3 py-1 bg-white/60 text-xs font-bold rounded-lg">Tailwind</span>
+</div>
+<button class="w-full py-4 rounded-xl border-2 border-stone-300 text-stone-700 font-black hover:border-inverse-surface hover:text-inverse-surface transition-all active:scale-95">View Profile</button>
+</div>
+<!-- Job Post Card (Standard) -->
+<div class="xl:col-span-1 bg-surface-container-lowest rounded-xl p-8 border border-outline-variant/10 shadow-sm">
+<div class="flex items-center justify-between mb-8">
+<div class="w-12 h-12 bg-stone-100 rounded-xl flex items-center justify-center">
+<span class="material-symbols-outlined text-stone-500">architecture</span>
+</div>
+<span class="text-xs font-bold text-stone-400">Posted 2d ago</span>
+</div>
+<h3 class="text-xl font-bold font-headline text-inverse-surface mb-2">Systems Architect</h3>
+<p class="text-sm text-on-surface-variant mb-6 font-medium">DesignCollective • Contract • $120/hr</p>
+<p class="text-on-surface-variant text-sm mb-8 line-clamp-3">
+                        Looking for a senior architect to help restructure our content management infrastructure to support 1M+ monthly users.
+                    </p>
+<div class="flex gap-4">
+<button class="flex-1 py-3 bg-surface-container-high rounded-xl font-bold text-sm">Save</button>
+<button class="flex-1 py-3 bg-primary text-on-primary rounded-xl font-bold text-sm">Apply</button>
+</div>
+</div>
+</div>
+</section>
+</main>
+<!-- Footer -->
+<footer class="bg-stone-100 dark:bg-stone-950 mt-20 border-t border-stone-200 dark:border-stone-800/30 w-full py-20 px-8">
+<div class="grid grid-cols-1 md:grid-cols-4 gap-12 max-w-7xl mx-auto">
+<div class="md:col-span-1">
+<span class="text-xl font-black text-stone-900 dark:text-stone-50 font-headline">SkillBridge</span>
+<p class="mt-4 text-xs font-label uppercase tracking-widest text-stone-500 leading-relaxed">
+                    Bridging gaps, building futures. The premier platform for the kinetic workforce.
+                </p>
+</div>
+<div class="flex flex-col gap-4">
+<h4 class="text-xs font-black uppercase tracking-widest text-stone-900 dark:text-stone-100">Platform</h4>
+<a class="text-xs font-label uppercase tracking-widest text-stone-500 hover:text-[#fd8b00] transition-opacity duration-300" href="#">Find Jobs</a>
+<a class="text-xs font-label uppercase tracking-widest text-stone-500 hover:text-[#fd8b00] transition-opacity duration-300" href="#">Hire Talent</a>
+<a class="text-xs font-label uppercase tracking-widest text-stone-500 hover:text-[#fd8b00] transition-opacity duration-300" href="#">Impact Report</a>
+</div>
+<div class="flex flex-col gap-4">
+<h4 class="text-xs font-black uppercase tracking-widest text-stone-900 dark:text-stone-100">Company</h4>
+<a class="text-xs font-label uppercase tracking-widest text-stone-500 hover:text-[#fd8b00] transition-opacity duration-300" href="#">Careers</a>
+<a class="text-xs font-label uppercase tracking-widest text-stone-500 hover:text-[#fd8b00] transition-opacity duration-300" href="#">Legal</a>
+<a class="text-xs font-label uppercase tracking-widest text-stone-500 hover:text-[#fd8b00] transition-opacity duration-300" href="#">Contact</a>
+</div>
+<div class="flex flex-col gap-4">
+<h4 class="text-xs font-black uppercase tracking-widest text-stone-900 dark:text-stone-100">Social</h4>
+<div class="flex gap-4">
+<span class="material-symbols-outlined text-stone-500 cursor-pointer hover:text-primary transition-colors">language</span>
+<span class="material-symbols-outlined text-stone-500 cursor-pointer hover:text-primary transition-colors">podcasts</span>
+<span class="material-symbols-outlined text-stone-500 cursor-pointer hover:text-primary transition-colors">terminal</span>
+</div>
+</div>
+</div>
+<div class="max-w-7xl mx-auto mt-20 pt-8 border-t border-stone-200 dark:border-stone-800/10 flex flex-col md:flex-row justify-between items-center gap-4">
+<p class="text-xs font-label uppercase tracking-widest text-stone-400">© 2024 SkillBridge Kinetic. Bridging gaps, building futures.</p>
+<div class="flex gap-8">
+<span class="text-xs font-label uppercase tracking-widest text-stone-400">Privacy Policy</span>
+<span class="text-xs font-label uppercase tracking-widest text-stone-400">Cookie Settings</span>
+</div>
+</div>
+</footer>
+<!-- FAB Contextual (Only for home/dashboard level) -->
+<button class="fixed bottom-10 right-10 w-16 h-16 bg-primary-container text-on-primary-container rounded-full shadow-2xl flex items-center justify-center hover:scale-110 active:scale-95 transition-all z-50">
+<span class="material-symbols-outlined text-3xl" style="font-variation-settings: 'FILL' 1;">add</span>
+</button>
+</body></html>

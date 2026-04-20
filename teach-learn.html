@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html class="light" lang="en">
+<head>
+    <meta charset="utf-8"/>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+    <title>Teach &amp; Learn | SkillBridge</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;family=Manrope:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-primary-fixed-variant": "#512800",
+                        "on-error-container": "#520c00",
+                        "secondary-dim": "#4d4f58",
+                        "on-background": "#2d2f2f",
+                        "on-surface": "#2d2f2f",
+                        "secondary-container": "#e1e1ed",
+                        "primary-dim": "#7b4000",
+                        "surface-tint": "#8c4a00",
+                        "error": "#b02500",
+                        "surface-dim": "#d3d5d5",
+                        "surface-container-lowest": "#ffffff",
+                        "on-secondary": "#f2f2fd",
+                        "surface-variant": "#dbdddd",
+                        "on-tertiary-fixed": "#453600",
+                        "tertiary-fixed": "#ffd33a",
+                        "inverse-primary": "#fd8b00",
+                        "on-surface-variant": "#5a5c5c",
+                        "on-primary-fixed": "#180800",
+                        "outline": "#767777",
+                        "tertiary": "#6f5900",
+                        "on-primary": "#fff0e7",
+                        "surface-bright": "#f6f6f6",
+                        "error-container": "#f95630",
+                        "surface-container-highest": "#dbdddd",
+                        "tertiary-container": "#ffd33a",
+                        "on-tertiary-fixed-variant": "#675200",
+                        "tertiary-fixed-dim": "#efc52b",
+                        "on-secondary-fixed-variant": "#595b64",
+                        "surface-container": "#e7e8e8",
+                        "primary-container": "#fd8b00",
+                        "on-secondary-fixed": "#3d3f48",
+                        "background": "#f6f6f6",
+                        "tertiary-dim": "#614d00",
+                        "surface": "#f6f6f6",
+                        "inverse-on-surface": "#9c9d9d",
+                        "on-primary-container": "#442100",
+                        "primary-fixed-dim": "#ea8000",
+                        "on-error": "#ffefec",
+                        "primary-fixed": "#fd8b00",
+                        "surface-container-high": "#e1e3e3",
+                        "primary": "#8c4a00",
+                        "surface-container-low": "#f0f1f1",
+                        "on-secondary-container": "#50515a",
+                        "error-dim": "#b92902",
+                        "inverse-surface": "#0c0f0f",
+                        "on-tertiary": "#fff2d3",
+                        "secondary-fixed-dim": "#d3d3df",
+                        "outline-variant": "#acadad",
+                        "secondary": "#595b64",
+                        "on-tertiary-container": "#5c4900",
+                        "secondary-fixed": "#e1e1ed"
+                    },
+                    "borderRadius": {"DEFAULT": "0.5rem", "lg": "0.5rem", "xl": "1.5rem", "full": "9999px"},
+                    "fontFamily": {"headline": ["Plus Jakarta Sans"], "body": ["Manrope"], "label": ["Manrope"]}
+                },
+            },
+        }
+    </script>
+    <style>
+        .material-symbols-outlined { font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24; }
+        .kinetic-gradient { background: linear-gradient(135deg, #8c4a00 0%, #fd8b00 100%); }
+        body { font-family: 'Manrope', sans-serif; }
+        h1, h2, h3 { font-family: 'Plus Jakarta Sans', sans-serif; }
+    </style>
+</head>
+<body class="bg-surface text-on-surface min-h-screen">
+<script src="state.js"></script>
+<nav class="bg-stone-50/80 backdrop-blur-xl docked full-width top-0 z-50 sticky shadow-[0_24px_48px_-12px_rgba(253,139,0,0.06)]">
+<div class="flex justify-between items-center px-8 py-4 max-w-[1440px] mx-auto w-full">
+<a href="index.html" class="text-2xl font-black italic text-[#0c0f0f] font-headline">SkillBridge</a>
+<div class="hidden md:flex items-center gap-8">
+<a class="font-headline font-bold tracking-tight text-stone-600 hover:text-[#fd8b00] transition-colors" href="match.html">Find Jobs</a>
+<a class="font-headline font-bold tracking-tight text-stone-600 hover:text-[#fd8b00] transition-colors" href="hire-talent.html">Hire Talent</a>
+<a class="font-headline font-bold tracking-tight text-stone-600 hover:text-[#fd8b00] transition-colors" href="dashboard.html">Dashboard</a>
+<a class="font-headline font-bold tracking-tight text-[#fd8b00] border-b-2 border-[#fd8b00]" href="teach-learn.html">Teach &amp; Learn</a>
+</div>
+<div id="user-widget" class="flex items-center gap-4">
+<script>if(typeof SkillBridgeState!=='undefined'&&SkillBridgeState.isLoggedIn()){document.write(`<div class="flex items-center gap-3"><div class="w-10 h-10 rounded-full bg-primary-container flex items-center justify-center text-on-primary-container font-bold">${SkillBridgeState.currentUser.charAt(0).toUpperCase()}</div><div class="hidden lg:block"><p class="text-sm font-bold text-inverse-surface">${SkillBridgeState.currentUser}</p><p class="text-xs text-on-surface-variant">${SkillBridgeState.currentRole||'User'}</p></div><button onclick="SkillBridgeState.logout()" class="ml-4 px-4 py-2 bg-surface-container hover:bg-error/10 text-error rounded-lg text-sm font-bold transition-colors">Logout</button></div>`);}else{document.write('<a href="login.html" class="bg-primary-container text-on-primary-container px-6 py-2.5 rounded-lg font-bold hover:scale-105 transition-all">Login</a>');}</script>
+</div>
+</div>
+<div class="bg-stone-100 h-[1px] w-full opacity-10"></div>
+</nav>
+<main class="max-w-[1440px] mx-auto px-8 py-12">
+<header class="mb-12 flex flex-col md:flex-row md:items-end justify-between gap-6">
+<div>
+<span class="text-xs font-bold uppercase tracking-[0.2em] text-primary mb-2 block">Knowledge Exchange</span>
+<h1 class="text-5xl font-black text-inverse-surface tracking-tighter leading-none mb-4">Teach &amp; Learn</h1>
+<p class="text-on-surface-variant max-w-md text-lg">Share your expertise through live sessions or accelerate your growth by learning from verified professionals.</p>
+</div>
+<button onclick="document.getElementById('create-session').classList.remove('hidden')" class="kinetic-gradient text-white px-8 py-4 rounded-xl font-black text-sm uppercase tracking-widest hover:scale-[1.02] active:scale-95 transition-all shadow-xl">
+                + Create Session
+            </button>
+</header>
+<div id="create-session" class="hidden mb-12 p-8 bg-surface-container-lowest rounded-2xl border-2 border-dashed border-primary-container/30">
+<h3 class="text-2xl font-black text-inverse-surface mb-6">Host a New Session</h3>
+<form onsubmit="handleCreateSession(event)" class="space-y-6">
+<div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+<div>
+<label class="block text-sm font-bold text-on-surface-variant mb-2">Session Title</label>
+<input id="session-title" class="w-full bg-surface-container border-none rounded-xl px-6 py-4 font-bold text-inverse-surface focus:ring-2 focus:ring-primary-container" placeholder="e.g. Mastering React Hooks" type="text" required/>
+</div>
+<div>
+<label class="block text-sm font-bold text-on-surface-variant mb-2">Category</label>
+<select id="session-category" class="w-full bg-surface-container border-none rounded-xl px-6 py-4 font-bold text-inverse-surface focus:ring-2 focus:ring-primary-container">
+<option>Technical Skills</option>
+<option>Soft Skills</option>
+<option>Industry Knowledge</option>
+<option>Career Growth</option>
+</select>
+</div>
+<div>
+<label class="block text-sm font-bold text-on-surface-variant mb-2">Date &amp; Time</label>
+<input id="session-datetime" class="w-full bg-surface-container border-none rounded-xl px-6 py-4 font-bold text-inverse-surface focus:ring-2 focus:ring-primary-container" type="datetime-local" required/>
+</div>
+<div>
+<label class="block text-sm font-bold text-on-surface-variant mb-2">Max Participants</label>
+<input id="session-capacity" class="w-full bg-surface-container border-none rounded-xl px-6 py-4 font-bold text-inverse-surface focus:ring-2 focus:ring-primary-container" type="number" value="20" min="2" max="100" required/>
+</div>
+</div>
+<div>
+<label class="block text-sm font-bold text-on-surface-variant mb-2">Description</label>
+<textarea id="session-description" class="w-full bg-surface-container border-none rounded-xl px-6 py-4 font-bold text-inverse-surface focus:ring-2 focus:ring-primary-container" rows="3" placeholder="What will participants learn?" required></textarea>
+</div>
+<div class="flex gap-4">
+<button type="submit" class="kinetic-gradient text-white px-8 py-4 rounded-xl font-black text-sm uppercase tracking-widest hover:scale-[1.02] active:scale-95 transition-all">Create Session</button>
+<button type="button" onclick="document.getElementById('create-session').classList.add('hidden')" class="px-8 py-4 bg-surface-container text-on-surface-variant rounded-xl font-bold text-sm hover:bg-surface-container-high transition-colors">Cancel</button>
+</div>
+</form>
+</div>
+<section class="grid grid-cols-1 lg:grid-cols-3 gap-8 mb-16">
+<div class="lg:col-span-2">
+<h2 class="text-3xl font-black text-inverse-surface mb-8">Upcoming Sessions</h2>
+<div id="sessions-list" class="space-y-6">
+</div>
+</div>
+<div>
+<h2 class="text-3xl font-black text-inverse-surface mb-8">Your Activity</h2>
+<div class="bg-surface-container-low rounded-2xl p-6 space-y-6">
+<div>
+<h3 class="text-sm font-bold text-on-surface-variant uppercase tracking-widest mb-3">Sessions Hosted</h3>
+<p id="hosted-count" class="text-4xl font-black text-primary">0</p>
+</div>
+<div class="h-px bg-outline-variant/20"></div>
+<div>
+<h3 class="text-sm font-bold text-on-surface-variant uppercase tracking-widest mb-3">Sessions Joined</h3>
+<p id="joined-count" class="text-4xl font-black text-primary">0</p>
+</div>
+<div class="h-px bg-outline-variant/20"></div>
+<div>
+<h3 class="text-sm font-bold text-on-surface-variant uppercase tracking-widest mb-3">Total Learners Impacted</h3>
+<p class="text-4xl font-black text-primary">0</p>
+</div>
+</div>
+</div>
+</section>
+</main>
+<script>
+function handleCreateSession(e) {
+    e.preventDefault();
+    const state = window.SkillBridgeState;
+    if (!state.isLoggedIn()) {
+        sessionStorage.setItem('redirectAfterLogin', 'teach-learn.html');
+        window.location.href = 'login.html';
+        return;
+    }
+    const session = {
+        title: document.getElementById('session-title').value,
+        category: document.getElementById('session-category').value,
+        datetime: document.getElementById('session-datetime').value,
+        capacity: parseInt(document.getElementById('session-capacity').value),
+        description: document.getElementById('session-description').value,
+        host: state.currentUser,
+        hostRole: state.currentRole
+    };
+    state.createSession(session);
+    document.getElementById('create-session').classList.add('hidden');
+    renderSessions();
+    e.target.reset();
+}
+function handleJoinSession(sessionId) {
+    const state = window.SkillBridgeState;
+    if (!state.isLoggedIn()) {
+        sessionStorage.setItem('redirectAfterLogin', 'teach-learn.html');
+        window.location.href = 'login.html';
+        return;
+    }
+    state.joinSession(sessionId);
+    renderSessions();
+}
+function renderSessions() {
+    const state = window.SkillBridgeState;
+    const container = document.getElementById('sessions-list');
+    const sessions = state.getUpcomingSessions();
+    const hostedCount = sessions.filter(s => s.userId === state.currentUser).length;
+    const joinedCount = sessions.filter(s => s.participants.includes(state.currentUser)).length;
+    document.getElementById('hosted-count').textContent = hostedCount;
+    document.getElementById('joined-count').textContent = joinedCount;
+    if (sessions.length === 0) {
+        container.innerHTML = '<div class="p-12 bg-surface-container-low rounded-xl text-center"><p class="text-on-surface-variant font-bold">No upcoming sessions. Be the first to create one!</p></div>';
+        return;
+    }
+    container.innerHTML = sessions.map(session => {
+        const isJoined = session.participants.includes(state.currentUser);
+        const spotsLeft = session.capacity - session.participants.length;
+        const date = new Date(session.datetime);
+        const formattedDate = date.toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric' });
+        const formattedTime = date.toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit' });
+        return `
+        <div class="bg-surface-container-lowest rounded-xl p-8 border border-outline-variant/10 hover:shadow-xl transition-all">
+            <div class="flex flex-col md:flex-row md:items-center justify-between gap-6">
+                <div class="flex-1">
+                    <div class="flex items-center gap-3 mb-3">
+                        <span class="px-3 py-1 bg-tertiary-container text-on-tertiary-container rounded-full text-xs font-bold uppercase">${session.category}</span>
+                        <span class="text-xs text-on-surface-variant">${formattedDate} at ${formattedTime}</span>
+                    </div>
+                    <h3 class="text-2xl font-black text-inverse-surface mb-2">${session.title}</h3>
+                    <p class="text-on-surface-variant mb-4">${session.description}</p>
+                    <div class="flex items-center gap-4">
+                        <div class="flex -space-x-2">
+                            ${session.participants.slice(0, 4).map(p => `<div class="w-8 h-8 rounded-full bg-primary-container flex items-center justify-center text-on-primary-container text-xs font-bold border-2 border-surface-container-lowest">${p.charAt(0).toUpperCase()}</div>`).join('')}
+                            ${session.participants.length > 4 ? `<div class="w-8 h-8 rounded-full bg-surface-container flex items-center justify-center text-xs font-bold border-2 border-surface-container-lowest">+${session.participants.length - 4}</div>` : ''}
+                        </div>
+                        <span class="text-xs font-bold text-on-surface-variant">${spotsLeft} spots left</span>
+                    </div>
+                </div>
+                <div class="flex flex-col items-end gap-3">
+                    <div class="text-right">
+                        <p class="text-sm font-bold text-inverse-surface">${session.host}</p>
+                        <p class="text-xs text-on-surface-variant">${session.hostRole || 'Host'}</p>
+                    </div>
+                    ${isJoined 
+                        ? '<button disabled class="px-6 py-3 bg-green-500 text-white rounded-xl font-bold text-sm cursor-default">Joined</button>'
+                        : `<button onclick="handleJoinSession('${session.id}')" class="kinetic-gradient text-white px-6 py-3 rounded-xl font-bold text-sm hover:scale-105 active:scale-95 transition-all">Join Session</button>`
+                    }
+                </div>
+            </div>
+        </div>
+        `;
+    }).join('');
+}
+document.addEventListener('DOMContentLoaded', () => {
+    if (typeof SkillBridgeState !== 'undefined') {
+        SkillBridgeState.init();
+    }
+    renderSessions();
+});
+</script>
+</body>
+</html>
